@@ -78,9 +78,27 @@ class WorkstationServer:
             self.log.close()
 
 
+SERVERS = pytest.StashKey[list[WorkstationServer]]()
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_makereport(item: pytest.Item):
+    """A failed test's report carries the end of each disposable server's log."""
+    report = yield
+    if report.failed:
+        for server in item.stash.get(SERVERS, []):
+            log = server.root / "workstation.log"
+            if log.exists():
+                report.sections.append(
+                    (f"workstation server log ({server.url})", log.read_text()[-20000:])
+                )
+    return report
+
+
 @pytest.fixture
-def workstation_url(tmp_path):
+def workstation_url(tmp_path, request):
     server = WorkstationServer(tmp_path)
+    request.node.stash.setdefault(SERVERS, []).append(server)
     try:
         server.start()
         yield server.url
@@ -110,8 +128,9 @@ def production_build(tmp_path_factory) -> Path:
 
 
 @pytest.fixture
-def team_server(tmp_path, production_build):
+def team_server(tmp_path, production_build, request):
     server = WorkstationServer(tmp_path)
+    request.node.stash.setdefault(SERVERS, []).append(server)
     server.env = {
         "RELIABILITY_MODE": "server",
         "RELIABILITY_PUBLIC_ORIGIN": server.url,

@@ -29,6 +29,8 @@ def test_signed_in_user_works_under_the_production_policy(browser: Browser, team
     assert anonymous.value.code == 401
 
     context = browser.new_context(extra_http_headers=ALICE)
+    # This context is not the fixture's page, so it needs the same allowance for a slow first load.
+    context.set_default_timeout(60000)
     page = context.new_page()
     problems: list[str] = []
     page.on(
