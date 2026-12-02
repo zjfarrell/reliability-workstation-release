@@ -1,0 +1,31 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: Ruff format
+        entry: uv run --locked ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: ruff
+        name: Ruff lint
+        entry: uv run --locked ruff check
+        language: system
+        types_or: [python, pyi]
+      - id: pyrefly
+        name: Pyrefly (new errors and stale baseline)
+        entry: uv run --locked python -m quality.typecheck
+        language: system
+        pass_filenames: false
+        types_or: [python, pyi]
+      - id: architecture
+        name: Calculation architecture
+        entry: uv run --locked lint-imports
+        language: system
+        pass_filenames: false
+        types_or: [python, pyi]
+      - id: gitleaks
+        name: Gitleaks staged secrets
+        entry: quality-results/tools/gitleaks git --staged --redact
+        language: system
+        pass_filenames: false
+        always_run: true

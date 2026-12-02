@@ -1,0 +1,139 @@
+[project]
+name = "reliability-workstation"
+version = "0.1.0"
+description = "Local reliability evidence and calculations for engineering parts and systems"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "autograd==1.9.1",
+  "matplotlib==3.11.2",
+  "numpy==2.5.3",
+  "pandas==3.0.6",
+  "plotly==6.9.0",
+  "reliability==0.9.0",
+  "reportlab==5.0.1",
+  "scipy==1.18.1",
+  "streamlit[auth]==1.66.1",
+  "streamlit-aggrid==1.2.0.post2",
+  "defusedxml==0.7.1",
+]
+
+[dependency-groups]
+dev = [
+  "deptry>=0.24",
+  "hypothesis>=6.140",
+  "import-linter>=2.5",
+  "pandas-stubs>=2.3",
+  "pip-audit>=2.9",
+  "pre-commit>=4.3",
+  "pyrefly>=0.35",
+  "pypdf>=6.19",
+  "pytest>=9.1",
+  "pytest-cov>=7",
+  "pytest-playwright>=0.7",
+  "ruff>=0.14",
+  "vulture>=2.14",
+  "uv==0.13.4",
+  "pytest-randomly>=3.16",
+  "pytest-xdist>=3.8",
+]
+mutation = ["mutmut>=3.3"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["output", "projects", "project_archives", "mutants"]
+
+[tool.ruff.lint]
+select = [
+  "E4", "E7", "E9", "F", "I", "B", "UP", "S", "PT",
+  # Defect-oriented families: blind excepts, naive datetimes, stray prints, pylint errors and warnings,
+  # legacy NumPy randomness, performance traps and Ruff's own correctness rules.
+  "BLE", "DTZ", "T20", "PLE", "PLW", "NPY", "PERF", "RUF",
+]
+# Pytest style preferences that do not change test correctness; intentional typographic characters
+# (·, –, ×) in user-facing text; list concatenation style.
+ignore = ["PT006", "PT011", "PT018", "PERF401", "RUF001", "RUF002", "RUF003", "RUF005"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"quality/**" = ["S603", "S607", "T201"] # Fixed local tool commands; never shell=True. Console reports.
+"server_operations.py" = ["T201"] # Operator command-line output.
+"integration_bridge.py" = ["T201"] # The bridge answers on stdout.
+"app.py" = ["E402"] # Streamlit page configuration precedes UI imports.
+
+[tool.pyrefly]
+project-includes = ["*.py", "reliability_core/**/*.py", "quality/**/*.py", "tests/**/*.py"]
+project-excludes = [".venv", "mutants", "output", "projects", "project_archives"]
+python-version = "3.12"
+check-unannotated-defs = true
+search-path = [".", "tests", "tests/browser/web"]
+baseline = "quality/pyrefly-baseline.json"
+baseline-matching-mode = "concise-description"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "--strict-markers --strict-config -ra"
+# Any warning fails the test, except two from libraries we cannot change.
+filterwarnings = [
+  "error",
+  "ignore:Method .* does not use gradient information:RuntimeWarning:reliability",
+  "ignore:.*scattermapbox.* is deprecated:DeprecationWarning",
+]
+markers = [
+  "browser: real browser tests (run separately against a disposable local server)",
+  "property: generated invariants and stateful behavior",
+  "validation: independent engineering reference cases",
+  "concurrency: overlapping storage operations and failure recovery",
+  "slow: expensive simulations or optimization",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+relative_files = true
+omit = ["tests/*", "quality/*", ".venv/*", "mutants/*", "output/*", "projects/*", "project_archives/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+precision = 2
+fail_under = 90
+
+[tool.deptry]
+extend_exclude = ["quality", "mutants", "output", "projects", "project_archives"]
+
+[tool.deptry.package_module_name_map]
+streamlit-aggrid = "st_aggrid"
+
+[tool.vulture]
+paths = ["."]
+exclude = [".venv/", "mutants/", "output/", "projects/", "project_archives/", "node_modules/", "dist/"]
+min_confidence = 100
+# Required keyword compatibility with reliability distributions; intentionally unused.
+ignore_names = ["show_plot"]
+
+[tool.importlinter]
+root_package = "reliability_core"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Calculations are independent of UI, storage and reports"
+type = "forbidden"
+source_modules = ["reliability_core"]
+forbidden_modules = ["streamlit", "st_aggrid", "sqlite3", "plotly", "reportlab", "projects", "project_ui", "reports", "snapshots", "analysis", "system_reliability"]
+
+[[tool.importlinter.contracts]]
+name = "Core modules have no dependency cycles"
+type = "acyclic_siblings"
+ancestors = ["reliability_core"]
+
+[tool.mutmut]
+source_paths = ["reliability_core/"]
+pytest_add_cli_args_test_selection = ["tests/core/"]
+also_copy = ["tests/core/"]
+process_isolation = "forkserver"
+use_setproctitle = false

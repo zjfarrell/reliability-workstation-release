@@ -1,0 +1,324 @@
+.workstation .app-shell{min-height:calc(100dvh - 62px)}.workstation .sidebar{top:62px}.workstation .main-shell{height:calc(100dvh - 62px)}.workstation .brand{font-size:19px;letter-spacing:-.6px}.workspace-table-wrap{border:1px solid var(--line);border-radius:7px;overflow:auto;background:white}.workspace-table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.workspace-table th{font-size:10px;color:#758277;font-weight:550;background:#f4f7f2;padding:13px 18px;border-bottom:1px solid var(--line)}.workspace-table td{padding:16px 18px;border-bottom:1px solid #edf0eb}.workspace-table tr:last-child td{border-bottom:0}.workspace-table td svg{vertical-align:middle;margin-right:9px;color:#7d9481}.workspace-table strong{font-weight:550}.workspace-table tbody tr:hover{background:#fafcf9}.information-line{font-size:12px;color:#73806e;border:1px solid #dce6d7;background:#f4f8ef;border-radius:5px;padding:12px 15px;margin-bottom:18px}.life-layout{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:30px;align-items:start}.life-inputs,.life-results{background:white;border:1px solid var(--line);border-radius:7px;padding:23px}.life-layout h2{font-size:16px;font-weight:550;margin-bottom:24px}.life-inputs label{display:block;font-size:11px;color:#6c7a70;margin:0 0 17px}.life-inputs input,.life-inputs select,.life-inputs textarea{display:block;width:100%;border:1px solid #dce3da;border-radius:4px;padding:9px 10px;margin-top:7px;color:var(--ink);background:#fff;min-width:0}.life-inputs textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.7;font-size:12px;resize:vertical}.form-pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}.calculation-actions{display:flex;gap:10px}.calculation-error{color:#a13f30;margin-bottom:15px;font-size:12px;line-height:1.5}.results-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.results-heading select{font-size:11px;border:1px solid var(--line);padding:5px;max-width:320px}.empty-results{font-size:12px;color:var(--muted);padding:24px 0 60px}.result-meta{display:flex;flex-direction:column;gap:8px;padding-bottom:22px;border-bottom:1px solid var(--line);font-size:12px}.result-meta strong{font-weight:550}.result-meta span{color:var(--muted)}.result-meta code{font-size:10px;color:#687069}.fit-result h3{font-size:13px;font-weight:550;margin:25px 0 13px}.fit-result table{border:1px solid var(--line)}.fit-result td{font-variant-numeric:tabular-nums;padding:11px 15px}.result-details{margin-top:24px;font-size:12px;color:#6c7a70}.result-details summary{cursor:pointer}.result-details pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;line-height:1.6;color:#596b60;background:#f6f8f4;padding:15px}.scope-link{display:flex;gap:6px;align-items:center;color:var(--green);font-size:11px}
+@media(max-width:1050px){.life-layout{gap:18px;grid-template-columns:minmax(280px,350px) 1fr}.results-heading{display:block}.results-heading select{margin-bottom:16px;max-width:100%}}
+@media(max-width:760px){.workstation .sidebar{top:100px}.workstation .main-shell{height:calc(100dvh - 100px)}.life-layout{grid-template-columns:1fr}.workspace-table td,.workspace-table th{padding:12px}}
+
+.evidence-link-form{border-top:1px solid var(--line);margin-top:25px;padding-top:20px;font-size:12px}.evidence-link-form summary{cursor:pointer;color:var(--green);font-weight:550}.evidence-link-form label{display:block;margin:15px 0;font-size:11px;color:var(--muted)}.evidence-link-form select,.evidence-link-form textarea{display:block;width:100%;max-width:100%;border:1px solid var(--line);border-radius:4px;padding:8px;margin-top:7px;background:white;color:var(--ink)}.evidence-link-message{margin:12px 0;color:var(--green)}.evidence-footnote a{display:flex;gap:5px;align-items:center;color:var(--green)}.evidence-review{color:#98712c!important;font-size:11px!important}
+
+/* Calculation workspaces */
+.workbench{ display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 26px; align-items: start; }
+.tool-navigation{ border-right: 1px solid #e2e7ed; padding: 0 14px 20px 0; }
+.tool-navigation h2{ font-size: 10px; text-transform: uppercase; letter-spacing: .09em; color: #778494; margin: 20px 10px 8px; }
+.tool-navigation h2:first-child{ margin-top: 10px; }
+.tool-navigation button{ width: 100%; border: 0; background: transparent; color: #4b596a; text-align: left; padding: 9px 10px; border-radius: 5px; font-size: 12px; margin-bottom: 3px; cursor: pointer; }
+.tool-navigation button.active{ background: #e5eff5; color: #175d80; font-weight: 600; }
+.tool-workspace{ min-width: 0; }
+.tool-heading{ display:flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tool-heading h2{ font-size: 21px; margin: 6px 0 12px; }
+.tool-heading span, .tool-note, .field-help{ color: #657486; font-size: 12px; line-height: 1.6; }
+.tool-note{ margin: 0 0 18px; max-width: 800px; }
+.tool-layout{ display:grid; grid-template-columns: minmax(290px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.tool-inputs{ background: #f7f9fb; border: 1px solid #e1e7ed; border-radius: 8px; padding: 18px; }
+.tool-inputs fieldset{ border: 0; margin: 0; padding: 0; min-width: 0; }
+.tool-inputs legend{ font-size: 13px; font-weight: 650; margin: 0 0 16px; }
+.tool-inputs label, .chart-controls label{ display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: #526174; margin: 0 0 13px; }
+.tool-inputs input, .tool-inputs select, .chart-controls select, .library-toolbar input{ width: 100%; box-sizing: border-box; border: 1px solid #ccd6e0; border-radius: 4px; padding: 8px; background: white; color: #243445; font: inherit; font-size: 12px; min-width: 0; }
+.tool-inputs input:disabled, .tool-inputs select:disabled{ background: #edf0f3; color: #6b7785; }
+.tool-inputs h3, .tool-results h3{ font-size: 12px; margin: 10px 0; }
+.system-node{ border-left: 2px solid #a0bbc9; padding: 10px 0 5px 10px; min-width: 0; }
+.system-node.part{ background: #eef3f7; padding: 10px; border-radius: 4px; border-left: 2px solid #5887a2; }
+.system-node.part select{ width: 100%; font-size: 11px; }
+.system-child{ display: flex; gap: 4px; align-items: flex-start; margin: 9px 0; }
+.system-child > .system-node{ flex: 1; }
+.tree-actions, .result-actions, .table-footer{ display:flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+
+
+.tool-results{ min-width: 0; }
+.tool-results .results-heading{ flex-wrap: wrap; gap: 8px; }
+.tool-results .results-heading select{ max-width: 100%; font-size: 11px; }
+.tool-results .workspace-table{ font-size: 11px; }
+.tool-results .workspace-table th, .tool-results .workspace-table td{ padding: 9px 10px; white-space: nowrap; }
+.tool-results .workspace-table td:first-child{ display: table-cell; }
+.result-tabs{ display: flex; gap: 3px; overflow-x: auto; padding: 5px 0 10px; margin-top: 12px; }
+.result-tabs button{ border: 1px solid transparent; border-radius: 4px; background: transparent; padding: 6px 8px; font-size: 11px; white-space: nowrap; color: #657486; cursor: pointer; }
+.result-tabs button[aria-selected=true]{ border-color: #cddce5; background: #eef4f8; color: #215f80; }
+.saved-result details{ border-top: 1px solid #e5e9ef; padding-top: 12px; margin-top: 16px; font-size: 12px; color: #526174; }
+.saved-result summary{ cursor: pointer; }
+.result-measures{ display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.result-measures dt{ color: #65707a; font-size: 10px; }
+.result-measures dd{ margin: 4px 0 0; overflow-wrap: anywhere; }
+.assumptions p{ font-size: 11px; line-height: 1.7; }
+.table-footer{ color: #65707a; font-size: 10px; }
+
+.table-footer button:last-child{ margin-left: auto; }
+.editable-table-scroll{ overflow-x: auto; }
+.row-editor{ margin: 20px 0; }
+.row-editor table{ width: 100%; border-collapse: collapse; }
+.row-editor th{ font-size: 10px; font-weight: 500; text-align: left; padding: 4px; color: #778494; }
+.row-editor td{ padding: 2px; }
+.row-editor input{ padding: 6px 4px; min-width: 58px; font-size: 11px; }
+.design-choices label{ flex-direction: row; align-items: start; }
+.design-choices input{ width: auto; margin-top: 3px; }
+.design-choices small, .workspace-table small{ display: block; font-size: 10px; color: #65707a; margin-top: 4px; }
+.library-toolbar{ display:flex; gap:20px; align-items:center; justify-content:space-between; margin-bottom:20px; }
+.library-toolbar input{ max-width: 420px; }
+.table-chart{ border: 1px solid #e1e7ed; border-radius: 6px; padding: 10px; margin-bottom: 14px; }
+.table-chart svg{ width: 100%; display: block; }
+.table-chart text{ font-size: 10px; fill: #68778a; }
+.chart-controls{ display:flex; gap:15px; }
+.chart-controls label{ flex: 1; }
+@media (max-width: 1150px) { .tool-layout{ grid-template-columns: minmax(250px, 330px) minmax(0, 1fr); gap: 16px; } .workbench{ grid-template-columns: 160px minmax(0,1fr); gap: 16px; } }
+@media (max-width: 850px) { .tool-layout{ grid-template-columns: 1fr; } .tool-navigation{ position: static; } .tool-results{ margin-top: 12px; } }
+@media (max-width: 550px) { .workbench{ grid-template-columns: 1fr; } .tool-navigation{ display: flex; overflow-x: auto; border-right: 0; } .tool-navigation > div{ min-width: 160px; } .library-toolbar{ flex-direction: column; align-items: stretch; } }
+@media print { .tool-navigation, .tool-inputs, .reuse-inputs, .result-actions, .table-footer, .result-tabs, .chart-controls{ display:none!important; } .workbench, .tool-layout{ display:block; } .saved-result details{ display:block; } .saved-result details > *{ display:block; } .workspace-table-wrap{ overflow:visible; } .tool-results .workspace-table td, .tool-results .workspace-table th{ white-space:normal; } }
+.result-highlights{ display: flex; flex-wrap: wrap; gap: 28px; padding: 16px 0; }
+.result-highlights span{ display: block; font-size: 10px; color: #646f7f; margin-bottom: 6px; }
+.result-highlights strong{ font-size: 24px; font-weight: 550; color: #1b526e; }
+.calculation-notes{ margin: 0 0 12px!important; padding: 8px 0!important; border: 0!important; }
+.calculation-notes p{ font-size: 11px; line-height: 1.6; }
+.print-report{ display: none; }
+@media print { .saved-result > :not(.print-report), .tool-results > .results-heading, .tool-heading, .tool-note{ display: none!important; } .saved-result > .print-report{ display:block; font-size:9pt; } .print-report table{ border-collapse:collapse; width:100%; font-size:8pt; } .print-report th, .print-report td{ border-bottom:1px solid #ccc; padding:4px; text-align:left; overflow-wrap:anywhere; } .print-report pre{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:7pt; } .print-report tr{ break-inside:avoid; } .print-report h2{ font-size:13pt; margin-top:24pt; } }
+.result-table-picker{ display: flex; align-items: center; gap: 12px; font-size: 11px; color: #65707a; margin: 16px 0 12px; }
+.result-table-picker select{ min-width: 0; max-width: 100%; flex: 1; border: 1px solid #d6dfe7; border-radius: 4px; padding: 8px; background: #fff; color: #32485b; font-size: 11px; }
+.design-summaries{ display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 20px 0; }
+.design-summaries > div{ padding: 14px; background: #f4f8fa; border: 1px solid #dce7ed; border-radius: 6px; }
+.design-summaries span{ display: block; font-size: 11px; color: #526174; min-height: 32px; line-height: 1.5; }
+.design-summaries strong{ display: block; font-size: 27px; font-weight: 500; color: #1b526e; margin-top: 6px; }
+.design-summaries small{ font-size: 9px; color: #65707a; }
+.design-summaries p{ font-size: 10px; color: #396b85; margin-bottom: 0; }
+.reliability-bar{ height: 4px; background: #dae6ec; margin: 12px 0 7px; border-radius: 3px; }
+.reliability-bar i{ display: block; height: 4px; background: #4e8aa8; border-radius: 3px; }
+@media print { .result-table-picker{ display: none; } }
+.saved-plot{ width: 100%; min-width: 0; margin: 10px 0; }
+.saved-plot > div{ width: 100%; min-height: 380px; }
+.distribution-explorer .tool-heading{ margin-bottom: 12px; }
+.explorer-toolbar{ display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.explorer-toolbar label{ display: flex; flex-direction: column; gap: 7px; color: #657486; font-size: 11px; }
+.explorer-toolbar select{ padding: 9px; border: 1px solid #d4dfe5; border-radius: 4px; font: inherit; color: #354b5a; background: white; width: 100%; }
+.explorer-tabs{ display: flex; gap: 20px; border-bottom: 1px solid #dce4e9; margin: 22px 0; }
+.explorer-tabs button{ border: 0; border-bottom: 2px solid transparent; color: #657486; background: transparent; padding: 9px 2px; cursor: pointer; font-size: 13px; }
+.explorer-tabs button[aria-pressed=true]{ border-bottom-color: #316d67; color: #255953; font-weight: 600; }
+.explorer-layout{ display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 24px; align-items: start; }
+.explorer-scenario{ padding: 14px 0; border-top: 1px solid #dce4e9; }
+.explorer-scenario h3{ margin: 0 0 14px; }
+.explorer-check{ display: flex!important; flex-direction: row!important; align-items: center; gap: 8px!important; }
+.explorer-check input{ width: auto!important; }
+.explorer-scenario summary,.explorer-save summary{ color: #657486; font-size: 11px; cursor: pointer; margin-bottom: 12px; }
+.explorer-scenario button{ margin: 6px 0; }
+.explorer-results{ min-width: 0; }
+.explorer-results .workspace-table{ font-size: 11px; }
+.explorer-results .workspace-table th,.explorer-results .workspace-table td{ padding: 9px; }
+.explorer-results .workspace-table td:first-child{ display: table-cell; }
+.explorer-results h3{ font-size: 12px; margin: 24px 0 12px; }
+.preview-status{ min-height: 18px; font-size: 11px; color: #6c7c8b; }
+.explorer-results .result-table-picker{ margin-top: 8px; }
+.explorer-updating{ opacity: .45; }
+.explorer-chart-empty{ min-height: 380px; display: grid; place-content: center; color: #7e8e9b; background: #f5f8fa; font-size: 12px; }
+.explorer-results .calculation-error button{ margin-top: 8px; }
+.explorer-results .assumptions{ margin-top: 24px; font-size: 12px; color: #617381; }
+@media (max-width: 1000px) { .explorer-layout{ grid-template-columns: 240px minmax(0,1fr); gap: 16px; } }
+@media (max-width: 800px) { .explorer-layout{ grid-template-columns: 1fr; } .explorer-toolbar{ grid-template-columns: 1fr; } }
+
+.explorer-results[aria-busy=true] .workspace-table-wrap, .explorer-results[aria-busy=true] .result-highlights{ opacity: .45; }
+.live-analysis .tool-layout{ margin-top: 24px; }
+.artifact-download{ display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin:24px 0; font-size:11px; }
+.artifact-download label{ display:flex; flex-direction:column; gap:7px; color:#657486; }
+.artifact-download select{ border:1px solid #d4dfe5; border-radius:4px; padding:8px; background:white; font:inherit; color:#354b5a; }
+
+.artifact-download p{ width:100%; }
+.tool-inputs textarea{ width:100%; border:1px solid #d4dfe5; border-radius:4px; padding:9px; font:inherit; resize:vertical; }
+@media print { .artifact-download{ display:none; } }
+
+.report-result-list{max-height:65vh;overflow:auto}.report-section{padding:12px 0;border-bottom:1px solid #dce3e9}.report-section summary{cursor:pointer}.report-preview{width:100%;height:75vh;border:1px solid #dce3e9;background:white}.report-builder small{display:block;color:#64748b}
+/* Keep dense controls and their results visible together while exploring. */
+.tool-inputs label.checkbox-label,.checkbox-label{display:flex;flex-direction:row;align-items:flex-start;gap:8px;line-height:1.5;margin:0 0 8px;font-size:12px}
+.tool-inputs label.checkbox-label input[type=checkbox],.checkbox-label input[type=checkbox],.library-toolbar input[type=checkbox]{width:auto;flex:none;margin:2px 0 0;padding:0}
+.library-toolbar{flex-wrap:wrap;align-items:center}.library-toolbar label{display:flex;align-items:center;gap:7px}
+@media(min-width:851px){.live-analysis .tool-results,.distribution-explorer .explorer-results{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding-right:6px}}
+@media(max-width:1250px){.workstation .sidebar{top:96px}.workstation .main-shell{height:calc(100dvh - 96px)}}
+@media print{.live-analysis .tool-results,.distribution-explorer .explorer-results{position:static;max-height:none;overflow:visible}}
+.system-diagram{background:white;border:1px solid var(--line);border-radius:7px;margin:0 0 20px;padding:14px}.diagram-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px}.diagram-toolbar label{display:flex;align-items:center;gap:8px}.diagram-toolbar select{padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#f7faf5}.diagram-toolbar span{margin-left:auto;color:var(--muted)}.system-drawing{overflow:hidden;touch-action:none;margin-top:10px;border:1px solid var(--line);border-radius:7px;min-height:180px}.system-drawing svg{display:block;width:100%;height:350px}.system-drawing .node{cursor:pointer}
+.workspace-table th input{display:block;min-width:60px;width:100%;max-width:220px;border:1px solid var(--line);border-radius:4px;margin-top:6px;padding:5px;background:white}.workspace-table th button{padding:0;text-align:left}
+.system-calculations{margin-top:12px;font-size:12px}.system-calculations summary{cursor:pointer;padding:7px 0}.system-calculations label{display:flex;gap:10px;align-items:center;margin:8px 0}.system-calculations select{padding:6px;border:1px solid var(--line);border-radius:4px}.system-calculations pre{overflow:auto;padding:12px;background:#f5f8f3;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}.system-calculations p{margin:10px 0;color:var(--muted);line-height:1.5}
+.model-equations{overflow:auto;padding:12px 0}.model-equations img{display:block;margin:10px 0;max-width:none;min-height:22px}
+
+/* Editing sections stay visible. Supplemental explanations follow the workspace. */
+.control-section,
+.tool-inputs > section,
+.explorer-save,
+.report-section{
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 18px;
+}
+.tool-inputs > section:first-child{
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.workstation .section-heading{
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+.row-editor > .control-section{
+  margin: 14px 0 20px;
+  padding-top: 12px;
+}
+.row-editor > .control-section .section-heading{
+  font-size: 12px;
+}
+.analysis-explanations{
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  color: #526174;
+  font-size: 12px;
+}
+.analysis-explanations details{
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.analysis-explanations summary{
+  cursor: pointer;
+  font-weight: 550;
+}
+.analysis-explanations p{
+  margin-top: 10px;
+  line-height: 1.7;
+  max-width: 95ch;
+}
+.analysis-explanations pre{
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.system-calculations > .section-heading{
+  margin-top: 18px;
+}
+.workstation .evidence-card > .section-heading{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+.evidence-card .section-heading small{
+  display: block;
+  font-size: 9px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.live-inputs > .section-heading{
+  font-size: 11px;
+}
+
+/* Shared scope, method discovery and FMEA evidence workflows. */
+
+.project-search input, .fmea-work select, .workspace-table select{ padding: 8px; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--ink); font: inherit; max-width: 100%; }
+.project-search{ position: relative; width: min(440px, 45vw); font-size: 12px; }
+.project-search input{ width: 100%; }
+.project-search-results{ position: absolute; top: 100%; right: 0; background: white; border: 1px solid var(--line); border-radius: 6px; padding: 12px; box-shadow: 0 8px 24px #26362c20; width: min(580px, 85vw); max-height: 65vh; overflow: auto; }
+.project-search-results > button{ display: flex; text-align: left; gap: 12px; padding: 10px; width: 100%; border-bottom: 1px solid var(--line); }
+.project-search-results small{ min-width: 65px; color: var(--muted); }
+.project-search-results button:hover, .linked-study:hover{ background: #f1f6f1; }
+.section-toolbar{ display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.analysis-origin{ display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 18px; margin-bottom: 18px; border: 1px solid #cfdfd4; border-radius: 6px; background: #f4f8f3; font-size: 13px; }
+.analysis-origin p{ margin: 6px 0; line-height: 1.5; }
+.analysis-origin small{ color: var(--muted); }
+
+.fmea-work{ border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 20px; font-size: 12px; }
+.fmea-work > h3{ font-size: 13px; font-weight: 600; }
+.fmea-work p{ line-height: 1.6; margin: 8px 0; }
+.fmea-work select{ width: 100%; }
+.linked-study{ display: flex; flex-direction: column; text-align: left; gap: 5px; padding: 10px 0; width: 100%; border-bottom: 1px solid var(--line); }
+.linked-study span{ font-size: 10px; color: var(--muted); }
+.evidence-link-form fieldset{ border: 0; padding: 0; margin: 0; min-width: 0; }
+.evidence-target{ border-left: 2px solid var(--green); padding-left: 10px; font-size: 12px; }
+.evidence-target p{ margin-top: 6px; line-height: 1.5; }
+.workstation .sidebar{ top: 116px; }
+.workstation .main-shell{ height: calc(100dvh - 116px); }
+.workstation .app-shell{ min-height: calc(100dvh - 116px); }
+.workstation button:focus-visible, .workstation a:focus-visible{ outline: 2px solid #2d6d4e; outline-offset: 3px; }
+@media (max-width: 1000px) {
+  .project-search{ width: min(440px, 100%); }
+  .workstation .sidebar{ top: 155px; }
+  .workstation .main-shell{ height: calc(100dvh - 155px); }
+  .analysis-origin{ align-items: start; flex-direction: column; gap: 10px; }
+}
+.sr-only{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.workstation .sidebar{ top: var(--workspace-header-height, 116px); }
+.workstation .main-shell{ height: calc(100dvh - var(--workspace-header-height, 116px)); }
+.workstation .app-shell{ min-height: calc(100dvh - var(--workspace-header-height, 116px)); }
+
+/* Product-led shell: product tree on the left, item tabs on the right. */
+
+.workstation .studio-embedded.app-shell{flex:1;min-height:0;min-width:0;display:flex}
+.workstation .studio-embedded .main-shell{margin-left:0;width:100%;height:auto;flex:1;min-height:0}
+.studio-embedded .topbar{height:54px;padding:0 22px;gap:12px}
+.workspace-table tr.clickable{cursor:pointer}
+.workspace-table tr.clickable:hover td{background:#f3f7f2}
+.workspace-table td.row-actions{text-align:right;width:1%}
+.workbench.scoped{grid-template-columns:minmax(0,1fr)}
+
+/* Button system. One size (32px high, 6px radius, 12.5px text) and three looks:
+   primary (the main action), secondary (every other action, the default) and icon (square, same border).
+   Tabs, the product tree, cards and record links keep their own navigation styles. */
+.workstation{--btn-h:32px;--btn-radius:6px;--btn-font:12.5px;--btn-border:#cbd5cb;--btn-ink:#26392f;--btn-hover:#eef5ef;--btn-primary:#226b52;--btn-primary-hover:#1b5842}
+:where(.workstation) button:where(:not([class]):not(:is(th,.explorer-tabs,.result-tabs,.project-search-results,.analysis-summary,.data-cell,.operation-origin,.family-kind-links,.connected-views,.link-records,.view-tabs,.panel-tabs,.detail-group-tabs,.event-title,.connection-card) button)),
+.workstation .button,.workstation .text-button,.workstation .reuse-inputs,.workstation .icon-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;
+  height:var(--btn-h);min-height:var(--btn-h);padding:0 12px;margin:0;
+  border:1px solid var(--btn-border);border-radius:var(--btn-radius);background:#fff;color:var(--btn-ink);
+  font:inherit;font-size:var(--btn-font);font-weight:550;line-height:1;white-space:nowrap;text-decoration:none;
+  box-shadow:0 1px 1px rgba(36,56,49,.05);cursor:pointer;flex-shrink:0;
+  transition:background-color .15s,border-color .15s,color .15s}
+:where(.workstation) button:where(:not([class]):not(:is(th,.explorer-tabs,.result-tabs,.project-search-results,.analysis-summary,.data-cell,.operation-origin,.family-kind-links,.connected-views,.link-records,.view-tabs,.panel-tabs,.detail-group-tabs,.event-title,.connection-card) button)):hover:not(:disabled),
+.workstation .button:hover,.workstation .text-button:hover:not(:disabled),.workstation .reuse-inputs:hover:not(:disabled),.workstation .icon-button:hover:not(:disabled){background:var(--btn-hover);border-color:#9fb9a8;color:var(--btn-ink)}
+.workstation .button.primary{background:var(--btn-primary);border-color:var(--btn-primary);color:#fff;box-shadow:0 1px 2px rgba(25,61,39,.18)}
+.workstation .button.primary:hover:not(:disabled){background:var(--btn-primary-hover);border-color:var(--btn-primary-hover);color:#fff}
+.workstation .button.secondary{background:#fff;border-color:var(--btn-border);color:var(--btn-ink)}
+.workstation .button.small,.workstation .modal .button{height:var(--btn-h);padding:0 12px;font-size:var(--btn-font)}
+.workstation .icon-button{width:var(--btn-h);padding:0;color:#4f6158}
+.workstation .icon-button.selected{background:var(--btn-hover);border-color:#9fb9a8;color:var(--green)}
+.workstation .text-button{margin-top:12px}
+.workstation button:disabled,.workstation .button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.workstation button svg{flex-shrink:0}
+.workstation input[type=file]::file-selector-button{height:var(--btn-h);padding:0 12px;margin-right:10px;border:1px solid var(--btn-border);border-radius:var(--btn-radius);background:#fff;color:var(--btn-ink);font:inherit;font-size:var(--btn-font);font-weight:550;cursor:pointer}
+.workstation input[type=file]::file-selector-button:hover{background:var(--btn-hover)}
+/* Groups of actions: consistent spacing wherever buttons sit together. */
+.workstation .result-actions,.workstation .tree-actions,.workstation .calculation-actions,.workstation .table-footer,.workstation .heading-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.workstation .workspace-table td{vertical-align:middle}
+.workstation .workspace-table td>button+button,.workstation .workspace-table td>a.button+button,.workstation .workspace-table td>button+a.button{margin-left:6px}
+.workstation .workspace-table td .result-actions{margin:0;gap:6px}
+/* Links to records (names, FMEA row ids) look like links, distinct from actions. */
+.workstation :is(.record-link,.analysis-summary>button){color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:rgba(34,107,82,.35);text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;height:auto}
+.workstation :is(.record-link,.analysis-summary>button):hover{text-decoration-color:currentColor}
+.workstation .record-link+.record-link{margin-left:8px}
+/* Whole-row and card navigation carries a chevron so it reads as clickable. */
+.workstation .workspace-table tr.clickable td:last-child{position:relative;padding-right:34px}
+.workstation .workspace-table tr.clickable td:last-child::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);font-size:18px;color:#9aa69e}
+.workstation .workspace-table tr.clickable:hover td:last-child::after{color:var(--green)}
+.workstation .workspace-table td.row-actions{width:1%;white-space:nowrap;text-align:right}
+.workstation .workspace-table td.row-actions .result-actions{justify-content:flex-end;flex-wrap:nowrap}
+/* Selects that sit beside buttons share their height and radius. */
+.workstation :is(.result-actions,.library-toolbar,.calculation-actions,.report-actions) select{height:var(--btn-h);padding:0 28px 0 10px;border:1px solid var(--btn-border);border-radius:var(--btn-radius);background-color:#fff;color:var(--btn-ink);font:inherit;font-size:var(--btn-font)}
+.workstation :is(.result-actions,.library-toolbar,.report-actions)>label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.workstation .report-actions{margin:16px 0}
+.workstation .library-toolbar{justify-content:flex-start;gap:12px}
+.workstation .library-toolbar>input:first-child{flex:1}
+/* Project settings form inside the tab content area. */
+
+
+/* Operating-state requirements belong with the selected diagram group. */
+.sd-operating {padding: 16px; border-bottom: 1px solid var(--ui-border, #dce5df); background: var(--ui-surface, #fff);}
+.sd-operating-heading {display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+.sd-operating h3 {margin:0; font-size:14px;}
+.sd-operating p {font-size:13px; margin:10px 0;}
+.sd-operating th small {display:block; font-weight:400; margin-top:4px;}
+.sd-operating td input {width:90px;}
+.sd-operating > button {margin-top:12px; margin-right:8px;}
+
+.sd-state-table {max-height:320px; overflow:auto;}
+.sd-state-table thead {position:sticky; top:0; background:var(--ui-surface, #fff);}
+.workspace-table-wrap:focus-visible{ outline: 2px solid var(--ui-focus); outline-offset: 2px; }

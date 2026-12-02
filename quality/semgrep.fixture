@@ -1,0 +1,64 @@
+# Static scanner input only: never import or execute this file.
+import ast
+import pickle
+import subprocess
+import requests
+import yaml
+
+def execution(payload):
+    # ruleid: no-dynamic-python-execution
+    eval(payload)
+    # ruleid: no-dynamic-python-execution
+    exec(payload)
+    # ruleid: no-dynamic-python-execution
+    pickle.loads(payload)
+    # ok: no-dynamic-python-execution
+    ast.literal_eval(payload)
+
+def process(command):
+    # ruleid: no-shell-subprocess
+    subprocess.run(command, shell=True)
+    # ok: no-shell-subprocess
+    subprocess.run(["echo", command], check=True)
+
+def archive_contents(archive, destination):
+    # ruleid: no-archive-extraction
+    archive.extractall(destination)
+    # ok: no-archive-extraction
+    archive.read("project.sqlite3")
+
+def database(db, value):
+    # ruleid: parameterized-sql-only
+    db.execute(f"SELECT * FROM versions WHERE id = {value}")
+    # ruleid: parameterized-sql-only
+    db.execute("SELECT * FROM versions WHERE id = {}".format(value))
+    # ruleid: parameterized-sql-only
+    db.execute("SELECT * FROM versions WHERE id = %s" % value)
+    # ok: parameterized-sql-only
+    db.execute("SELECT * FROM versions WHERE id = ?", (value,))
+
+def connection(url):
+    # ruleid: tls-verification-required
+    requests.get(url, verify=False)
+    # ok: tls-verification-required
+    requests.get(url, verify=True)
+
+def configuration(document):
+    # ruleid: safe-yaml-only
+    yaml.unsafe_load(document)
+    # ok: safe-yaml-only
+    yaml.safe_load(document)
+import projects
+import server_ui
+import sqlite3
+
+# ruleid: ui-storage-requires-authorization
+projects.ProjectStore("project")
+# ruleid: ui-storage-requires-authorization
+projects.list_projects()
+# ruleid: ui-storage-requires-authorization
+projects.import_project_archive(b"archive")
+# ruleid: ui-storage-requires-authorization
+sqlite3.connect("project.sqlite3")
+# ok: ui-storage-requires-authorization
+server_ui.project_store("project")

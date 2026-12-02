@@ -1,0 +1,31 @@
+import {exec, spawn} from 'node:child_process';
+import {createReadStream, readFileSync} from 'node:fs';
+import {join} from 'node:path';
+
+declare const request: {url: string; headers: Record<string, string>};
+declare function body(request: unknown): Promise<{name: string}>;
+declare function confine(root: string, path: string): string;
+
+export async function examples(root: string) {
+  // ruleid: node-no-shell
+  exec('ls ' + request.url);
+  // ruleid: node-no-shell
+  spawn('python', ['-m', 'bridge'], {cwd: root, shell: true});
+  // ok: node-no-shell
+  spawn('python', ['-m', 'bridge'], {cwd: root});
+
+  // ruleid: node-no-dynamic-code
+  eval(request.url);
+  // ruleid: node-no-dynamic-code
+  new Function('return 1');
+
+  // ruleid: node-no-request-paths
+  createReadStream(join(root, request.url));
+  const input = await body(request);
+  // ruleid: node-no-request-paths
+  readFileSync(input.name);
+  // ok: node-no-request-paths
+  readFileSync(join(root, 'index.html'));
+  // ok: node-no-request-paths
+  readFileSync(confine(root, request.url));
+}

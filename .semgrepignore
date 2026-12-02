@@ -1,0 +1,5 @@
+.venv/
+mutants/
+quality-results/
+projects/
+project_archives/

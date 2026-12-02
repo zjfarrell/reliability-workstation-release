@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { seedWorkspace } from '../../packages/fmea-domain/seed';
+import { upgradeWorkspace } from '../../packages/fmea-domain/auto-sync';
+import { applyCommand } from '../../packages/fmea-domain/commands';
+import type { Workspace } from '../../packages/fmea-domain/schema';
+const edit = (state: Workspace, rowId: string, field: string, value: string) => applyCommand(state, { id: 'edit-' + (state.revision + 1), type: 'edit', edits: [{ rowId, field, value, expectedVersion: state.rows.find(r => r.id === rowId)!.fieldVersions[field] || 0 }] }, 'u', 'U');
+test('reordering and inserting requirements preserves PFMEA identity and engineering assessments', () => {
+  let state = upgradeWorkspace(seedWorkspace());
+  const pfd = state.rows.find(r => r.kind === 'PFD')!;
+  state = edit(state, pfd.id, 'requirement', 'Accuracy\nCalibration');
+  const accuracy = state.rows.find(r => r.kind === 'PFMEA' && r.requirementSource === pfd.id && r.values.requirement === 'Accuracy' && !r.retired)!;
+  const calibration = state.rows.find(r => r.kind === 'PFMEA' && r.requirementSource === pfd.id && r.values.requirement === 'Calibration' && !r.retired)!;
+  state = edit(state, accuracy.id, 'failureMode', 'Accuracy-specific assessment');
+  state = edit(state, calibration.id, 'failureMode', 'Calibration-specific assessment');
+  state = edit(state, pfd.id, 'requirement', 'Calibration\nNew check\nAccuracy');
+  assert.equal(state.rows.find(r => r.id === accuracy.id)!.values.requirement, 'Accuracy');
+  assert.equal(state.rows.find(r => r.id === accuracy.id)!.values.failureMode, 'Accuracy-specific assessment');
+  assert.equal(state.rows.find(r => r.id === accuracy.id)!.requirementId, accuracy.requirementId);
+  assert.equal(state.rows.find(r => r.id === calibration.id)!.requirementIndex, 0);
+  const newRow = state.rows.find(r => r.kind === 'PFMEA' && r.requirementSource === pfd.id && r.values.requirement === 'New check' && !r.retired)!;
+  assert.equal(newRow.values.failureMode, '');
+  state = edit(state, pfd.id, 'requirement', 'Accuracy');
+  assert.equal(state.rows.find(r => r.id === calibration.id)!.retired, true);
+  assert.equal(state.rows.find(r => r.id === accuracy.id)!.retired, false);
+  assert.equal(state.rows.find(r => r.id === accuracy.id)!.values.failureMode, 'Accuracy-specific assessment');
+});

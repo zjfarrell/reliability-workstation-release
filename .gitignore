@@ -1,0 +1,38 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.log
+projects/
+project_archives/
+tmp/
+output/
+
+# Local credentials and saved analysis databases
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+
+# Quality tools and generated evidence
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.import_linter_cache/
+test-results/
+playwright-report/
+mutants/
+quality-results/
+
+# Unified web integration and disposable local data
+node_modules/
+dist/
+.integration-data/
+*.tsbuildinfo

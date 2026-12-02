@@ -1,0 +1,50 @@
+/*
+ * Legacy analysis, data and report screens inside the tab content area use their own markup.
+ * These rules put their controls, panels and tables on the design tokens. Selectors are scoped to
+ * .ws-content (excluding the FMEA worksheet, which has its own design), outrank the legacy contextual
+ * rules in workstation.css, and never match ui-* kit components.
+ */
+
+/* Text inputs, selects and text areas */
+.ws-content:not(.ws-content-fill) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]), select, textarea):not([class*="ui-"]) {
+  box-sizing: border-box; max-width: 100%; height: var(--ui-control-height); padding: 0 10px;
+  border: 1px solid var(--ui-line-strong); border-radius: var(--ui-radius-control); background-color: var(--ui-surface); color: var(--ui-ink);
+  font: inherit; font-family: var(--ui-font); font-size: var(--ui-text-sm); line-height: normal;
+}
+.ws-content:not(.ws-content-fill) textarea:not([class*="ui-"]) { height: auto; min-height: 72px; padding: 8px 10px; line-height: 1.45; resize: vertical; }
+.ws-content:not(.ws-content-fill) select:not([class*="ui-"]) { padding-right: 28px; }
+.ws-content:not(.ws-content-fill) :is(input, select, textarea):not([class*="ui-"]):focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 1px; }
+.ws-content:not(.ws-content-fill) :is(input, select, textarea):not([class*="ui-"]):disabled { background-color: var(--ui-surface-sunken); color: var(--ui-ink-muted); }
+.ws-content:not(.ws-content-fill) input[type=checkbox]:not([class*="ui-"]), .ws-content:not(.ws-content-fill) input[type=radio] { width: 15px; height: 15px; margin: 0; accent-color: var(--ui-accent); flex-shrink: 0; }
+
+/* Labels: a small muted caption above the control; checkbox labels read as body text beside the box. */
+.ws-content:not(.ws-content-fill) label:not([class*="ui-"]):not(.ws-tree-search) { font-family: var(--ui-font); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-medium); color: var(--ui-ink-muted); }
+.ws-content:not(.ws-content-fill) label:not([class*="ui-"]):has(> input[type=checkbox]), .ws-content:not(.ws-content-fill) label:not([class*="ui-"]):has(> input[type=radio]) {
+  display: flex; flex-direction: row; align-items: center; gap: var(--ui-space-2); font-size: var(--ui-text-sm); font-weight: var(--ui-weight-regular); color: var(--ui-ink);
+}
+
+/* Input columns and sections */
+.ws-content .tool-inputs { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-radius-card); padding: var(--ui-space-4); box-shadow: none; }
+.ws-content .tool-inputs legend, .ws-content .section-heading, .ws-content .tool-inputs > h3, .ws-content .tool-inputs h3 { font-family: var(--ui-font); font-size: var(--ui-text-md); font-weight: var(--ui-weight-strong); color: var(--ui-ink); letter-spacing: -.005em; }
+.ws-content .control-section { border-top: 1px solid var(--ui-line); padding-top: var(--ui-space-4); margin-top: var(--ui-space-4); }
+.ws-content .field-help, .ws-content .tool-note { font-size: var(--ui-text-xs); color: var(--ui-ink-muted); line-height: 1.45; }
+.ws-content .tool-heading h2, .ws-content .section-toolbar h2 { margin: 0; font-family: var(--ui-font); font-size: var(--ui-text-lg); font-weight: var(--ui-weight-strong); color: var(--ui-ink); }
+.ws-content .tool-heading > span { font-size: var(--ui-text-sm); color: var(--ui-ink-muted); }
+
+/* Feedback */
+.ws-content .information-line { border: 1px solid #c7dccf; background: var(--ui-accent-soft); color: var(--ui-ink); border-radius: var(--ui-radius-card); font-size: var(--ui-text-sm); padding: 10px var(--ui-space-3); }
+.ws-content .calculation-error { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-3); padding: 10px var(--ui-space-3); border: 1px solid #e9c4ba; border-radius: var(--ui-radius-card); background: var(--ui-danger-soft); color: var(--ui-ink); font-size: var(--ui-text-sm); }
+.ws-content [role=alert]:not([class]) { color: var(--ui-danger); font-size: var(--ui-text-sm); }
+.ws-content .analysis-origin { border: 1px solid #c7dccf; border-radius: var(--ui-radius-card); background: var(--ui-accent-soft); padding: var(--ui-space-3) var(--ui-space-4); font-size: var(--ui-text-sm); }
+
+/* Legacy tables */
+.ws-content:not(.ws-content-fill) .workspace-table-wrap { border: 1px solid var(--ui-line); border-radius: var(--ui-radius-card); background: var(--ui-surface); overflow-x: auto; }
+.ws-content:not(.ws-content-fill) .workspace-table { font-family: var(--ui-font); font-size: var(--ui-text-sm); color: var(--ui-ink); border-collapse: collapse; width: 100%; }
+.ws-content:not(.ws-content-fill) .workspace-table th { background: var(--ui-surface-sunken); color: var(--ui-ink-muted); font-size: var(--ui-text-xs); font-weight: var(--ui-weight-medium); text-transform: none; letter-spacing: 0; padding: 8px var(--ui-space-3); border-bottom: 1px solid var(--ui-line); }
+.ws-content:not(.ws-content-fill) .workspace-table td { padding: 10px var(--ui-space-3); border-bottom: 1px solid var(--ui-line); }
+.ws-content:not(.ws-content-fill) .workspace-table tr:last-child td { border-bottom: 0; }
+.ws-content:not(.ws-content-fill) .workspace-table small { display: block; color: var(--ui-ink-muted); font-size: var(--ui-text-xs); }
+
+/* Cells in editable observation tables keep enough width to read their values, including Status. */
+.ws-content:not(.ws-content-fill) .row-editor td :is(input:not([type=checkbox]), select):not([class*="ui-"]) { min-width: 76px; width: 100%; }
+.ws-content:not(.ws-content-fill) .row-editor td select:not([class*="ui-"]):not([multiple]) { min-width: 108px; }

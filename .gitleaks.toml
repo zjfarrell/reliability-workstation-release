@@ -1,0 +1,8 @@
+title = "Reliability Workstation secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated environments, tool results, and synthetic mutation output"
+paths = ['''(^|/)\.venv/''', '''(^|/)\.integration-data/''', '''(^|/)node_modules/''', '''(^|/)dist/''', '''(^|/)quality-results/''', '''(^|/)mutants/''', '''(^|/)\.hypothesis/''']

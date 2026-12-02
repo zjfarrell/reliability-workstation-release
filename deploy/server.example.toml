@@ -1,0 +1,7 @@
+# Copy outside the checkout, for example /etc/reliability-workstation/server.toml.
+# Google Workspace uses Google's issuer; restrict the OAuth app to your organization.
+issuer = "https://accounts.google.com"
+# An empty list permits verified accounts to register as pending, with no project access.
+# Bootstrap an administrator using the operator-only identities command in SERVER.md.
+admin_subjects = []
+session_seconds = 3600

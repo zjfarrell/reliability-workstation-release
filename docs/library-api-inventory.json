@@ -1,0 +1,2959 @@
+{
+  "package": "reliability",
+  "version": "0.9.0",
+  "scope": "Top-level non-underscore definitions in every installed module, plus constructors and non-underscore class methods. Private definitions and imported symbols are excluded. Utils are inventoried as infrastructure, not separate workspaces.",
+  "modules": {
+    "ALT_fitters": [
+      {
+        "name": "Fit_Everything_ALT",
+        "kind": "class",
+        "line": 31,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1=None, failure_stress_2=None, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_best_distribution_probability_plot=True, print_results=True, exclude=None, sort_by='BIC', **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_Exponential",
+        "kind": "class",
+        "line": 2785,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, b, beta"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, b, beta"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_Eyring",
+        "kind": "class",
+        "line": 3247,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, c, beta"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, c, beta"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_Power",
+        "kind": "class",
+        "line": 3695,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, n, beta"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, n, beta"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_Dual_Exponential",
+        "kind": "class",
+        "line": 4142,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, a, b, c, beta"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, a, b, c, beta"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_Power_Exponential",
+        "kind": "class",
+        "line": 4663,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, a, c, n, beta"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, a, c, n, beta"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_Dual_Power",
+        "kind": "class",
+        "line": 5183,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, c, m, n, beta"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, c, m, n, beta"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Lognormal_Exponential",
+        "kind": "class",
+        "line": 5702,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, b, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, b, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Lognormal_Eyring",
+        "kind": "class",
+        "line": 6171,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, c, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, c, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Lognormal_Power",
+        "kind": "class",
+        "line": 6628,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, n, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, n, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Lognormal_Dual_Exponential",
+        "kind": "class",
+        "line": 7082,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, a, b, c, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, a, b, c, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Lognormal_Power_Exponential",
+        "kind": "class",
+        "line": 7604,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, a, c, n, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, a, c, n, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Lognormal_Dual_Power",
+        "kind": "class",
+        "line": 8127,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, c, m, n, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, c, m, n, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Normal_Exponential",
+        "kind": "class",
+        "line": 8649,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, b, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, b, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Normal_Eyring",
+        "kind": "class",
+        "line": 9113,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, c, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, c, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Normal_Power",
+        "kind": "class",
+        "line": 9565,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, n, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, n, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Normal_Dual_Exponential",
+        "kind": "class",
+        "line": 10014,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, a, b, c, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, a, b, c, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Normal_Power_Exponential",
+        "kind": "class",
+        "line": 10535,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, a, c, n, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, a, c, n, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Normal_Dual_Power",
+        "kind": "class",
+        "line": 11057,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, c, m, n, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, c, m, n, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Exponential_Exponential",
+        "kind": "class",
+        "line": 11572,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, b"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, b"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Exponential_Eyring",
+        "kind": "class",
+        "line": 12008,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, c"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, c"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Exponential_Power",
+        "kind": "class",
+        "line": 12434,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress, right_censored=None, right_censored_stress=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, T, a, n"
+          },
+          {
+            "name": "logR",
+            "signature": "t, T, a, n"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Exponential_Dual_Exponential",
+        "kind": "class",
+        "line": 12859,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, a, b, c"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, a, b, c"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Exponential_Power_Exponential",
+        "kind": "class",
+        "line": 13357,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, a, c, n"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, a, c, n"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Exponential_Dual_Power",
+        "kind": "class",
+        "line": 13856,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, failure_stress_1, failure_stress_2, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, use_level_stress=None, CI=0.95, optimizer=None, show_probability_plot=True, show_life_stress_plot=True, print_results=True"
+          },
+          {
+            "name": "logf",
+            "signature": "t, S1, S2, c, m, n"
+          },
+          {
+            "name": "logR",
+            "signature": "t, S1, S2, c, m, n"
+          },
+          {
+            "name": "LL",
+            "signature": "params, t_f, t_rc, S1_f, S2_f, S1_rc, S2_rc"
+          }
+        ]
+      }
+    ],
+    "Convert_data": [
+      {
+        "name": "xlsx_to_XCN",
+        "kind": "class",
+        "line": 39,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, path, censor_code_in_xlsx=None, failure_code_in_xlsx=None, censor_code_in_XCN='C', failure_code_in_XCN='F', **kwargs"
+          },
+          {
+            "name": "print",
+            "signature": "self"
+          },
+          {
+            "name": "write_to_xlsx",
+            "signature": "self, path, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "xlsx_to_FR",
+        "kind": "class",
+        "line": 211,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, path, **kwargs"
+          },
+          {
+            "name": "print",
+            "signature": "self"
+          },
+          {
+            "name": "write_to_xlsx",
+            "signature": "self, path, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "xlsx_to_FNRN",
+        "kind": "class",
+        "line": 290,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, path, **kwargs"
+          },
+          {
+            "name": "print",
+            "signature": "self"
+          },
+          {
+            "name": "write_to_xlsx",
+            "signature": "self, path, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "XCN_to_FNRN",
+        "kind": "class",
+        "line": 423,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, X, C, N=None, censor_code=None, failure_code=None"
+          },
+          {
+            "name": "print",
+            "signature": "self"
+          },
+          {
+            "name": "write_to_xlsx",
+            "signature": "self, path, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "XCN_to_FR",
+        "kind": "class",
+        "line": 548,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, X, C, N=None, censor_code=None, failure_code=None"
+          },
+          {
+            "name": "print",
+            "signature": "self"
+          },
+          {
+            "name": "write_to_xlsx",
+            "signature": "self, path, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "FR_to_XCN",
+        "kind": "class",
+        "line": 716,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, right_censored=None, censor_code='C', failure_code='F'"
+          },
+          {
+            "name": "print",
+            "signature": "self"
+          },
+          {
+            "name": "write_to_xlsx",
+            "signature": "self, path, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "FNRN_to_XCN",
+        "kind": "class",
+        "line": 821,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, num_failures, right_censored=None, num_right_censored=None, censor_code='C', failure_code='F'"
+          },
+          {
+            "name": "print",
+            "signature": "self"
+          },
+          {
+            "name": "write_to_xlsx",
+            "signature": "self, path, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "FR_to_FNRN",
+        "kind": "class",
+        "line": 961,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, right_censored=None"
+          },
+          {
+            "name": "print",
+            "signature": "self"
+          },
+          {
+            "name": "write_to_xlsx",
+            "signature": "self, path, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "FNRN_to_FR",
+        "kind": "class",
+        "line": 1076,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures, num_failures, right_censored=None, num_right_censored=None"
+          },
+          {
+            "name": "print",
+            "signature": "self"
+          },
+          {
+            "name": "write_to_xlsx",
+            "signature": "self, path, **kwargs"
+          }
+        ]
+      }
+    ],
+    "Datasets": [
+      {
+        "name": "automotive",
+        "kind": "class",
+        "line": 15,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "mileage",
+        "kind": "class",
+        "line": 67,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "system_growth",
+        "kind": "class",
+        "line": 117,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "defective_sample",
+        "kind": "class",
+        "line": 161,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "mixture",
+        "kind": "class",
+        "line": 349,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "electronics",
+        "kind": "class",
+        "line": 441,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "MCF_1",
+        "kind": "class",
+        "line": 506,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "MCF_2",
+        "kind": "class",
+        "line": 544,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "ALT_temperature",
+        "kind": "class",
+        "line": 633,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "ALT_temperature2",
+        "kind": "class",
+        "line": 697,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "ALT_temperature3",
+        "kind": "class",
+        "line": 759,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "ALT_temperature4",
+        "kind": "class",
+        "line": 813,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "ALT_load",
+        "kind": "class",
+        "line": 867,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "ALT_load2",
+        "kind": "class",
+        "line": 923,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "ALT_temperature_voltage",
+        "kind": "class",
+        "line": 985,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "ALT_temperature_voltage2",
+        "kind": "class",
+        "line": 1044,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      },
+      {
+        "name": "ALT_temperature_humidity",
+        "kind": "class",
+        "line": 1107,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      }
+    ],
+    "Distributions": [
+      {
+        "name": "Weibull_Distribution",
+        "kind": "class",
+        "line": 55,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, alpha=None, beta=None, gamma=0, **kwargs"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "Normal_Distribution",
+        "kind": "class",
+        "line": 1060,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, mu=None, sigma=None, **kwargs"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "Lognormal_Distribution",
+        "kind": "class",
+        "line": 1985,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, mu=None, sigma=None, gamma=0, **kwargs"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "Exponential_Distribution",
+        "kind": "class",
+        "line": 2966,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, Lambda=None, gamma=0, **kwargs"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "Gamma_Distribution",
+        "kind": "class",
+        "line": 3916,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, alpha=None, beta=None, gamma=0, **kwargs"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "Beta_Distribution",
+        "kind": "class",
+        "line": 4908,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, alpha=None, beta=None"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "Loglogistic_Distribution",
+        "kind": "class",
+        "line": 5630,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, alpha=None, beta=None, gamma=0, **kwargs"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "Gumbel_Distribution",
+        "kind": "class",
+        "line": 6684,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, mu=None, sigma=None, **kwargs"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_CI=True, CI_type=None, CI=None, CI_y=None, CI_x=None, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "Competing_Risks_Model",
+        "kind": "class",
+        "line": 7611,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, distributions"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "Mixture_Model",
+        "kind": "class",
+        "line": 8583,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, distributions, proportions=None"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, plot_components=False, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "DSZI_Model",
+        "kind": "class",
+        "line": 9581,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, distribution, DS=None, ZI=None"
+          },
+          {
+            "name": "plot",
+            "signature": "self, xvals=None, xmin=None, xmax=None"
+          },
+          {
+            "name": "PDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CDF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "SF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "HF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "CHF",
+            "signature": "self, xvals=None, xmin=None, xmax=None, show_plot=True, **kwargs"
+          },
+          {
+            "name": "quantile",
+            "signature": "self, q"
+          },
+          {
+            "name": "inverse_SF",
+            "signature": "self, q"
+          },
+          {
+            "name": "mean_residual_life",
+            "signature": "self, t"
+          },
+          {
+            "name": "stats",
+            "signature": "self"
+          },
+          {
+            "name": "random_samples",
+            "signature": "self, number_of_samples, right_censored_time=None, seed=None"
+          }
+        ]
+      }
+    ],
+    "Fitters": [
+      {
+        "name": "Fit_Everything",
+        "kind": "class",
+        "line": 95,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, exclude=None, sort_by='BIC', method='MLE', optimizer=None, print_results=True, show_histogram_plot=True, show_PP_plot=True, show_probability_plot=True, show_best_distribution_probability_plot=True, downsample_scatterplot=True"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_2P",
+        "kind": "class",
+        "line": 1938,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, CI_type='time', method='MLE', optimizer=None, force_beta=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          },
+          {
+            "name": "LL_fb",
+            "signature": "params, T_f, T_rc, force_beta"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_2P_grouped",
+        "kind": "class",
+        "line": 2367,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, dataframe=None, show_probability_plot=True, print_results=True, CI=0.95, force_beta=None, quantiles=None, method='MLE', optimizer=None, CI_type='time', downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc, Q_f, Q_rc"
+          },
+          {
+            "name": "LL_fb",
+            "signature": "params, T_f, T_rc, Q_f, Q_rc, force_beta"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_3P",
+        "kind": "class",
+        "line": 3038,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, CI_type='time', optimizer=None, method='MLE', downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a, b, g"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a, b, g"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_Mixture",
+        "kind": "class",
+        "line": 3479,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a1, b1, a2, b2, p"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a1, b1, a2, b2, p"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_CR",
+        "kind": "class",
+        "line": 3998,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a1, b1, a2, b2"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a1, b1, a2, b2"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_DSZI",
+        "kind": "class",
+        "line": 4441,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a, b, ds, zi"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a, b, ds, zi"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_0, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_DS",
+        "kind": "class",
+        "line": 4829,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a, b, ds"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a, b, ds"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Weibull_ZI",
+        "kind": "class",
+        "line": 5145,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a, b, zi"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a, b, zi"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_0, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Exponential_1P",
+        "kind": "class",
+        "line": 5489,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, method='MLE', optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, L"
+          },
+          {
+            "name": "logR",
+            "signature": "t, L"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Exponential_2P",
+        "kind": "class",
+        "line": 5845,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, method='MLE', optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, L, g"
+          },
+          {
+            "name": "logR",
+            "signature": "t, L, g"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          },
+          {
+            "name": "LL_inv",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Normal_2P",
+        "kind": "class",
+        "line": 6245,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, optimizer=None, CI_type='time', method='MLE', force_sigma=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, mu, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, mu, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          },
+          {
+            "name": "LL_fs",
+            "signature": "params, T_f, T_rc, force_sigma"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Gumbel_2P",
+        "kind": "class",
+        "line": 6679,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, CI_type='time', method='MLE', optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, mu, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, mu, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Lognormal_2P",
+        "kind": "class",
+        "line": 7047,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, optimizer=None, CI_type='time', method='MLE', force_sigma=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, mu, sigma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, mu, sigma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          },
+          {
+            "name": "LL_fs",
+            "signature": "params, T_f, T_rc, force_sigma"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Lognormal_3P",
+        "kind": "class",
+        "line": 7476,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, CI_type='time', optimizer=None, method='MLE', downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, mu, sigma, gamma"
+          },
+          {
+            "name": "logR",
+            "signature": "t, mu, sigma, gamma"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Gamma_2P",
+        "kind": "class",
+        "line": 7922,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, method='MLE', optimizer=None, quantiles=None, CI_type='time', downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf_ab",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "logR_ab",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "LL_ab",
+            "signature": "params, T_f, T_rc"
+          },
+          {
+            "name": "logf_mb",
+            "signature": "t, m, b"
+          },
+          {
+            "name": "logR_mb",
+            "signature": "t, m, b"
+          },
+          {
+            "name": "LL_mb",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Gamma_3P",
+        "kind": "class",
+        "line": 8343,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, optimizer=None, method='MLE', quantiles=None, CI_type='time', downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf_abg",
+            "signature": "t, a, b, g"
+          },
+          {
+            "name": "logR_abg",
+            "signature": "t, a, b, g"
+          },
+          {
+            "name": "LL_abg",
+            "signature": "params, T_f, T_rc"
+          },
+          {
+            "name": "logf_mbg",
+            "signature": "t, m, b, g"
+          },
+          {
+            "name": "logR_mbg",
+            "signature": "t, m, b, g"
+          },
+          {
+            "name": "LL_mbg",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Beta_2P",
+        "kind": "class",
+        "line": 8854,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, method='MLE', optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Loglogistic_2P",
+        "kind": "class",
+        "line": 9191,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, quantiles=None, CI_type='time', method='MLE', optimizer=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a, b"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      },
+      {
+        "name": "Fit_Loglogistic_3P",
+        "kind": "class",
+        "line": 9555,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_probability_plot=True, print_results=True, CI=0.95, CI_type='time', optimizer=None, method='MLE', quantiles=None, downsample_scatterplot=True, **kwargs"
+          },
+          {
+            "name": "logf",
+            "signature": "t, a, b, g"
+          },
+          {
+            "name": "logR",
+            "signature": "t, a, b, g"
+          },
+          {
+            "name": "LL",
+            "signature": "params, T_f, T_rc"
+          }
+        ]
+      }
+    ],
+    "Nonparametric": [
+      {
+        "name": "KaplanMeier",
+        "kind": "class",
+        "line": 27,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_plot=True, print_results=True, plot_CI=True, CI=0.95, plot_type='SF', **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "NelsonAalen",
+        "kind": "class",
+        "line": 350,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, show_plot=True, print_results=True, plot_CI=True, CI=0.95, plot_type='SF', **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "RankAdjustment",
+        "kind": "class",
+        "line": 674,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, failures=None, right_censored=None, print_results=True, a=None, show_plot=True, plot_CI=True, CI=0.95, plot_type='SF', **kwargs"
+          }
+        ]
+      }
+    ],
+    "Other_functions": [
+      {
+        "name": "stress_strength",
+        "kind": "function",
+        "line": 48,
+        "signature": "stress, strength, show_plot=True, print_results=True, warn=True",
+        "methods": []
+      },
+      {
+        "name": "stress_strength_normal",
+        "kind": "function",
+        "line": 256,
+        "signature": "stress, strength, show_plot=True, print_results=True, warn=True",
+        "methods": []
+      },
+      {
+        "name": "similar_distributions",
+        "kind": "class",
+        "line": 383,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, distribution, include_location_shifted=True, show_plot=True, print_results=True, number_of_distributions_to_show=3"
+          }
+        ]
+      },
+      {
+        "name": "histogram",
+        "kind": "function",
+        "line": 824,
+        "signature": "data, white_above=None, bins=None, density=True, cumulative=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "make_right_censored_data",
+        "kind": "class",
+        "line": 908,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, data, threshold=None, fraction_censored=None, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "make_ALT_data",
+        "kind": "class",
+        "line": 990,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, distribution, life_stress_model, stress_1, stress_2=None, a=None, b=None, c=None, n=None, m=None, beta=None, sigma=None, use_level_stress=None, number_of_samples=100, fraction_censored=0.5, seed=None"
+          }
+        ]
+      },
+      {
+        "name": "crosshairs",
+        "kind": "class",
+        "line": 1278,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, xlabel=None, ylabel=None, decimals=2, dateformat=None, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "distribution_explorer",
+        "kind": "class",
+        "line": 1501,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self"
+          }
+        ]
+      }
+    ],
+    "PoF": [
+      {
+        "name": "SN_diagram",
+        "kind": "function",
+        "line": 26,
+        "signature": "stress, cycles, stress_runout=None, cycles_runout=None, xscale='log', stress_trace=None, cycles_trace=None, show_endurance_limit=None, method_for_bounds='statistical', CI=0.95, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "stress_strain_life_parameters_from_data",
+        "kind": "class",
+        "line": 323,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, strain, stress, E, cycles=None, print_results=True, show_plot=True"
+          }
+        ]
+      },
+      {
+        "name": "stress_strain_diagram",
+        "kind": "class",
+        "line": 550,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, K, n, E, max_strain=None, max_stress=None, min_stress=None, min_strain=None, print_results=True, initial_load_direction='tension'"
+          }
+        ]
+      },
+      {
+        "name": "strain_life_diagram",
+        "kind": "class",
+        "line": 787,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, E, sigma_f, epsilon_f, b, c, K=None, n=None, mean_stress_correction_method='SWT', max_strain=None, min_strain=None, max_stress=None, min_stress=None, print_results=True, show_plot=True"
+          }
+        ]
+      },
+      {
+        "name": "palmgren_miner_linear_damage",
+        "kind": "function",
+        "line": 1375,
+        "signature": "rated_life, time_at_stress, stress",
+        "methods": []
+      },
+      {
+        "name": "fracture_mechanics_crack_initiation",
+        "kind": "class",
+        "line": 1450,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, P, A, Sy, E, K, n, b, c, sigma_f, epsilon_f, Kt=1.0, q=1.0, mean_stress_correction_method='modified_morrow', print_results=True"
+          }
+        ]
+      },
+      {
+        "name": "fracture_mechanics_crack_growth",
+        "kind": "class",
+        "line": 1733,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, Kc, C, m, P, W, t, Kt=1.0, a_initial=1.0, D=None, a_final=None, crack_type='edge', print_results=True, show_plot=True"
+          }
+        ]
+      },
+      {
+        "name": "creep_rupture_curves",
+        "kind": "function",
+        "line": 2169,
+        "signature": "temp_array, stress_array, TTF_array, stress_trace=None, temp_trace=None",
+        "methods": []
+      },
+      {
+        "name": "creep_failure_time",
+        "kind": "function",
+        "line": 2283,
+        "signature": "temp_low, temp_high, time_low, C=20, print_results=True",
+        "methods": []
+      },
+      {
+        "name": "acceleration_factor",
+        "kind": "class",
+        "line": 2330,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, AF=None, T_use=None, T_acc=None, Ea=None, print_results=True"
+          }
+        ]
+      }
+    ],
+    "Probability_plotting": [
+      {
+        "name": "plotting_positions",
+        "kind": "function",
+        "line": 67,
+        "signature": "failures=None, right_censored=None, a=None, sort=False",
+        "methods": []
+      },
+      {
+        "name": "Weibull_probability_plot",
+        "kind": "function",
+        "line": 172,
+        "signature": "failures=None, right_censored=None, fit_gamma=False, __fitted_dist_params=None, a=None, CI=0.95, CI_type='time', show_fitted_distribution=True, show_scatter_points=True, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "Loglogistic_probability_plot",
+        "kind": "function",
+        "line": 399,
+        "signature": "failures=None, right_censored=None, fit_gamma=False, __fitted_dist_params=None, a=None, CI=0.95, CI_type='time', show_fitted_distribution=True, show_scatter_points=True, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "Exponential_probability_plot_Weibull_Scale",
+        "kind": "function",
+        "line": 629,
+        "signature": "failures=None, right_censored=None, fit_gamma=False, __fitted_dist_params=None, a=None, CI=0.95, show_fitted_distribution=True, show_scatter_points=True, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "Gumbel_probability_plot",
+        "kind": "function",
+        "line": 842,
+        "signature": "failures=None, right_censored=None, __fitted_dist_params=None, a=None, CI=0.95, CI_type='time', show_fitted_distribution=True, show_scatter_points=True, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "Normal_probability_plot",
+        "kind": "function",
+        "line": 1006,
+        "signature": "failures=None, right_censored=None, __fitted_dist_params=None, a=None, CI=0.95, CI_type='time', show_fitted_distribution=True, show_scatter_points=True, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "Lognormal_probability_plot",
+        "kind": "function",
+        "line": 1170,
+        "signature": "failures=None, right_censored=None, fit_gamma=False, __fitted_dist_params=None, a=None, CI=0.95, CI_type='time', show_fitted_distribution=True, show_scatter_points=True, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "Beta_probability_plot",
+        "kind": "function",
+        "line": 1392,
+        "signature": "failures=None, right_censored=None, __fitted_dist_params=None, a=None, CI=0.95, show_fitted_distribution=True, show_scatter_points=True, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "Gamma_probability_plot",
+        "kind": "function",
+        "line": 1548,
+        "signature": "failures=None, right_censored=None, fit_gamma=False, __fitted_dist_params=None, a=None, CI=0.95, CI_type='time', show_fitted_distribution=True, show_scatter_points=True, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "Exponential_probability_plot",
+        "kind": "function",
+        "line": 1787,
+        "signature": "failures=None, right_censored=None, fit_gamma=False, __fitted_dist_params=None, a=None, CI=0.95, show_fitted_distribution=True, show_scatter_points=True, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "PP_plot_parametric",
+        "kind": "function",
+        "line": 1993,
+        "signature": "X_dist=None, Y_dist=None, y_quantile_lines=None, x_quantile_lines=None, show_diagonal_line=False, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "QQ_plot_parametric",
+        "kind": "function",
+        "line": 2153,
+        "signature": "X_dist=None, Y_dist=None, show_fitted_lines=True, show_diagonal_line=False, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "PP_plot_semiparametric",
+        "kind": "function",
+        "line": 2315,
+        "signature": "X_data_failures=None, X_data_right_censored=None, Y_dist=None, show_diagonal_line=True, method='KM', downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "QQ_plot_semiparametric",
+        "kind": "function",
+        "line": 2494,
+        "signature": "X_data_failures=None, X_data_right_censored=None, Y_dist=None, show_fitted_lines=True, show_diagonal_line=False, method='KM', downsample_scatterplot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "plot_points",
+        "kind": "function",
+        "line": 2722,
+        "signature": "failures=None, right_censored=None, func='CDF', a=None, downsample_scatterplot=False, **kwargs",
+        "methods": []
+      }
+    ],
+    "Reliability_testing": [
+      {
+        "name": "one_sample_proportion",
+        "kind": "function",
+        "line": 60,
+        "signature": "trials=None, successes=None, CI=0.95, print_results=True",
+        "methods": []
+      },
+      {
+        "name": "two_proportion_test",
+        "kind": "function",
+        "line": 139,
+        "signature": "sample_1_trials=None, sample_1_successes=None, sample_2_trials=None, sample_2_successes=None, CI=0.95, print_results=True",
+        "methods": []
+      },
+      {
+        "name": "sample_size_no_failures",
+        "kind": "function",
+        "line": 241,
+        "signature": "reliability, CI=0.95, lifetimes=1, weibull_shape=1, print_results=True",
+        "methods": []
+      },
+      {
+        "name": "sequential_sampling_chart",
+        "kind": "function",
+        "line": 331,
+        "signature": "p1, p2, alpha, beta, show_plot=True, print_results=True, test_results=None, max_samples=100",
+        "methods": []
+      },
+      {
+        "name": "reliability_test_planner",
+        "kind": "class",
+        "line": 520,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, MTBF=None, number_of_failures=None, CI=None, test_duration=None, one_sided=True, time_terminated=True, print_results=True"
+          }
+        ]
+      },
+      {
+        "name": "reliability_test_duration",
+        "kind": "function",
+        "line": 748,
+        "signature": "MTBF_required, MTBF_design, consumer_risk, producer_risk, one_sided=True, time_terminated=True, show_plot=True, print_results=True",
+        "methods": []
+      },
+      {
+        "name": "chi2test",
+        "kind": "class",
+        "line": 907,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, distribution, data, significance=0.05, bins=None, print_results=True, show_plot=True"
+          }
+        ]
+      },
+      {
+        "name": "KStest",
+        "kind": "class",
+        "line": 1144,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, distribution, data, significance=0.05, print_results=True, show_plot=True"
+          }
+        ]
+      },
+      {
+        "name": "likelihood_plot",
+        "kind": "function",
+        "line": 1297,
+        "signature": "distribution, failures, right_censored=None, CI=0.95, method='MLE', color=None",
+        "methods": []
+      }
+    ],
+    "Repairable_systems": [
+      {
+        "name": "reliability_growth",
+        "kind": "class",
+        "line": 29,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, times=None, target_MTBF=None, show_plot=True, print_results=True, log_scale=False, model='Duane', **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "optimal_replacement_time",
+        "kind": "class",
+        "line": 277,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, cost_PM, cost_CM, weibull_alpha, weibull_beta, show_time_plot=True, show_ratio_plot=True, print_results=True, q=0, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "ROCOF",
+        "kind": "class",
+        "line": 481,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, times_between_failures=None, failure_times=None, CI=0.95, test_end=None, show_plot=True, print_results=True, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "MCF_nonparametric",
+        "kind": "class",
+        "line": 726,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, data, CI=0.95, print_results=True, show_plot=True, plot_CI=True, **kwargs"
+          }
+        ]
+      },
+      {
+        "name": "MCF_parametric",
+        "kind": "class",
+        "line": 1066,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, data, CI=0.95, plot_CI=True, print_results=True, show_plot=True, **kwargs"
+          }
+        ]
+      }
+    ],
+    "Utils": [
+      {
+        "name": "round_and_string",
+        "kind": "function",
+        "line": 72,
+        "signature": "number, decimals=5, integer_floats_to_ints=True, large_scientific_limit=1000000000.0, small_scientific_limit=0.0001",
+        "methods": []
+      },
+      {
+        "name": "transform_spaced",
+        "kind": "function",
+        "line": 146,
+        "signature": "transform, y_lower=1e-08, y_upper=1 - 1e-08, num=1000, alpha=None, beta=None",
+        "methods": []
+      },
+      {
+        "name": "axes_transforms",
+        "kind": "class",
+        "line": 256,
+        "signature": null,
+        "methods": [
+          {
+            "name": "weibull_forward",
+            "signature": "F"
+          },
+          {
+            "name": "weibull_inverse",
+            "signature": "R"
+          },
+          {
+            "name": "loglogistic_forward",
+            "signature": "F"
+          },
+          {
+            "name": "loglogistic_inverse",
+            "signature": "R"
+          },
+          {
+            "name": "exponential_forward",
+            "signature": "F"
+          },
+          {
+            "name": "exponential_inverse",
+            "signature": "R"
+          },
+          {
+            "name": "normal_forward",
+            "signature": "F"
+          },
+          {
+            "name": "normal_inverse",
+            "signature": "R"
+          },
+          {
+            "name": "gumbel_forward",
+            "signature": "F"
+          },
+          {
+            "name": "gumbel_inverse",
+            "signature": "R"
+          },
+          {
+            "name": "gamma_forward",
+            "signature": "F, beta"
+          },
+          {
+            "name": "gamma_inverse",
+            "signature": "R, beta"
+          },
+          {
+            "name": "beta_forward",
+            "signature": "F, alpha, beta"
+          },
+          {
+            "name": "beta_inverse",
+            "signature": "R, alpha, beta"
+          }
+        ]
+      },
+      {
+        "name": "get_axes_limits",
+        "kind": "function",
+        "line": 322,
+        "signature": "",
+        "methods": []
+      },
+      {
+        "name": "restore_axes_limits",
+        "kind": "function",
+        "line": 357,
+        "signature": "limits, dist, func, X, Y, xvals=None, xmin=None, xmax=None",
+        "methods": []
+      },
+      {
+        "name": "generate_X_array",
+        "kind": "function",
+        "line": 516,
+        "signature": "dist, xvals=None, xmin=None, xmax=None",
+        "methods": []
+      },
+      {
+        "name": "no_reverse",
+        "kind": "function",
+        "line": 738,
+        "signature": "x, CI_type, plot_type",
+        "methods": []
+      },
+      {
+        "name": "zeroise_below_gamma",
+        "kind": "function",
+        "line": 790,
+        "signature": "X, Y, gamma",
+        "methods": []
+      },
+      {
+        "name": "xy_transform",
+        "kind": "function",
+        "line": 823,
+        "signature": "value, direction='forward', axis='x'",
+        "methods": []
+      },
+      {
+        "name": "probability_plot_xylims",
+        "kind": "function",
+        "line": 919,
+        "signature": "x, y, dist, spacing=0.1, gamma_beta=None, beta_alpha=None, beta_beta=None",
+        "methods": []
+      },
+      {
+        "name": "probability_plot_xyticks",
+        "kind": "function",
+        "line": 1063,
+        "signature": "yticks=None",
+        "methods": []
+      },
+      {
+        "name": "anderson_darling",
+        "kind": "function",
+        "line": 1312,
+        "signature": "fitted_cdf, empirical_cdf",
+        "methods": []
+      },
+      {
+        "name": "colorprint",
+        "kind": "function",
+        "line": 1353,
+        "signature": "string, text_color=None, background_color=None, bold=False, underline=False, italic=False",
+        "methods": []
+      },
+      {
+        "name": "fitters_input_checking",
+        "kind": "class",
+        "line": 1507,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, dist, failures, right_censored=None, method=None, optimizer=None, CI=0.95, quantiles=False, force_beta=None, force_sigma=None, CI_type=None"
+          }
+        ]
+      },
+      {
+        "name": "ALT_fitters_input_checking",
+        "kind": "class",
+        "line": 1880,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, dist, life_stress_model, failures, failure_stress_1, failure_stress_2=None, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None, CI=0.95, use_level_stress=None, optimizer=None"
+          }
+        ]
+      },
+      {
+        "name": "validate_CI_params",
+        "kind": "function",
+        "line": 2381,
+        "signature": "*args",
+        "methods": []
+      },
+      {
+        "name": "clean_CI_arrays",
+        "kind": "function",
+        "line": 2404,
+        "signature": "xlower, xupper, ylower, yupper, plot_type='CDF', x=None, q=None",
+        "methods": []
+      },
+      {
+        "name": "fill_no_autoscale",
+        "kind": "function",
+        "line": 2527,
+        "signature": "xlower, xupper, ylower, yupper, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "line_no_autoscale",
+        "kind": "function",
+        "line": 2566,
+        "signature": "x, y, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "distribution_confidence_intervals",
+        "kind": "class",
+        "line": 2592,
+        "signature": null,
+        "methods": [
+          {
+            "name": "exponential_CI",
+            "signature": "self, func='CDF', plot_CI=None, CI=None, text_title='', color=None, q=None, x=None"
+          },
+          {
+            "name": "weibull_CI",
+            "signature": "self, func='CDF', plot_CI=None, CI_type=None, CI=None, text_title='', color=None, q=None, x=None"
+          },
+          {
+            "name": "gamma_CI",
+            "signature": "self, func='CDF', plot_CI=None, CI_type=None, CI=None, text_title='', color=None, q=None, x=None"
+          },
+          {
+            "name": "normal_CI",
+            "signature": "self, func='CDF', plot_CI=None, CI_type=None, CI=None, text_title='', color=None, q=None, x=None"
+          },
+          {
+            "name": "lognormal_CI",
+            "signature": "self, func='CDF', plot_CI=None, CI_type=None, CI=None, text_title='', color=None, q=None, x=None"
+          },
+          {
+            "name": "loglogistic_CI",
+            "signature": "self, func='CDF', plot_CI=None, CI_type=None, CI=None, text_title='', color=None, q=None, x=None"
+          },
+          {
+            "name": "gumbel_CI",
+            "signature": "self, func='CDF', plot_CI=None, CI_type=None, CI=None, text_title='', color=None, q=None, x=None"
+          }
+        ]
+      },
+      {
+        "name": "linear_regression",
+        "kind": "function",
+        "line": 4478,
+        "signature": "x, y, slope=None, x_intercept=None, y_intercept=None, RRX_or_RRY='RRX', show_plot=False, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "least_squares",
+        "kind": "function",
+        "line": 4649,
+        "signature": "dist, failures, right_censored, method='RRX', force_shape=None",
+        "methods": []
+      },
+      {
+        "name": "ALT_least_squares",
+        "kind": "function",
+        "line": 5132,
+        "signature": "model, failures, stress_1_array, stress_2_array=None",
+        "methods": []
+      },
+      {
+        "name": "LS_optimization",
+        "kind": "class",
+        "line": 5267,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, func_name, LL_func, failures, right_censored, method='LS', force_shape=None, LL_func_force=None"
+          }
+        ]
+      },
+      {
+        "name": "MLE_optimization",
+        "kind": "class",
+        "line": 5385,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, func_name, LL_func, initial_guess, failures, right_censored, optimizer, force_shape=None, LL_func_force=None"
+          }
+        ]
+      },
+      {
+        "name": "ALT_MLE_optimization",
+        "kind": "class",
+        "line": 5830,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, model, dist, LL_func, initial_guess, optimizer, failures, failure_stress_1, failure_stress_2=None, right_censored=None, right_censored_stress_1=None, right_censored_stress_2=None"
+          }
+        ]
+      },
+      {
+        "name": "write_df_to_xlsx",
+        "kind": "function",
+        "line": 6253,
+        "signature": "df, path, **kwargs",
+        "methods": []
+      },
+      {
+        "name": "removeNaNs",
+        "kind": "function",
+        "line": 6328,
+        "signature": "X",
+        "methods": []
+      },
+      {
+        "name": "make_fitted_dist_params_for_ALT_probplots",
+        "kind": "class",
+        "line": 6364,
+        "signature": null,
+        "methods": [
+          {
+            "name": "__init__",
+            "signature": "self, dist, params"
+          }
+        ]
+      },
+      {
+        "name": "ALT_prob_plot",
+        "kind": "function",
+        "line": 6441,
+        "signature": "dist, model, stresses_for_groups, failure_groups, right_censored_groups, life_func, shape, scale_for_change_df, shape_for_change_df, use_level_stress=None, ax=True",
+        "methods": []
+      },
+      {
+        "name": "life_stress_plot",
+        "kind": "function",
+        "line": 6686,
+        "signature": "model, dist, life_func, failure_groups, stresses_for_groups, use_level_stress=None, ax=True",
+        "methods": []
+      },
+      {
+        "name": "xy_downsample",
+        "kind": "function",
+        "line": 6973,
+        "signature": "x, y, downsample_factor=None, default_max_values=1000",
+        "methods": []
+      },
+      {
+        "name": "distributions_input_checking",
+        "kind": "function",
+        "line": 7038,
+        "signature": "self, func, xvals, xmin, xmax, show_plot=None, plot_CI=None, CI_type=None, CI=None, CI_y=None, CI_x=None",
+        "methods": []
+      },
+      {
+        "name": "extract_CI",
+        "kind": "function",
+        "line": 7267,
+        "signature": "dist, func='CDF', CI_type='time', CI=0.95, CI_y=None, CI_x=None",
+        "methods": []
+      },
+      {
+        "name": "unpack_single_arrays",
+        "kind": "function",
+        "line": 7471,
+        "signature": "array",
+        "methods": []
+      },
+      {
+        "name": "reshow_figure",
+        "kind": "function",
+        "line": 7497,
+        "signature": "handle",
+        "methods": []
+      }
+    ]
+  }
+}

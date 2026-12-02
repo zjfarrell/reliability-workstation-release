@@ -1,0 +1,50 @@
+# Reliability Workstation (React), served to a team behind nginx and oauth2-proxy.
+# See docs/SERVER.md. Install the repository at /opt/reliability-workstation, then:
+#   npm ci && npm run build && npm prune --omit=dev
+#   uv sync --locked --no-dev
+[Unit]
+Description=Reliability Workstation
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=reliability-workstation
+Group=reliability-workstation
+WorkingDirectory=/opt/reliability-workstation
+EnvironmentFile=/etc/reliability-workstation/workstation.env
+Environment=RELIABILITY_MODE=server
+Environment=RELIABILITY_HOST=127.0.0.1
+Environment=PORT=4173
+Environment=RELIABILITY_WEB_DATA=/var/lib/reliability-workstation
+Environment=RELIABILITY_PYTHON=/opt/reliability-workstation/.venv/bin/python
+Environment=MPLCONFIGDIR=/var/cache/reliability-workstation/matplotlib
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node --import tsx services/project-api/server.ts
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+StateDirectory=reliability-workstation
+StateDirectoryMode=0700
+CacheDirectory=reliability-workstation
+CacheDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+# Each calculation runs in its own Python process; RELIABILITY_MAX_PYTHON bounds how many at once.
+MemoryMax=8G
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,90 @@
+rules:
+  - id: ui-storage-requires-authorization
+    languages: [python]
+    severity: ERROR
+    message: UI code must use the authorized server_ui storage adapter.
+    paths:
+      include: ["app.py", "*_ui.py"]
+      exclude: ["server_ui.py", "tests/**"]
+    pattern-either:
+      - pattern: projects.ProjectStore(...)
+      - pattern: projects.list_projects(...)
+      - pattern: projects.import_project_archive(...)
+      - pattern: sqlite3.connect(...)
+  - id: no-dynamic-python-execution
+    languages: [python]
+    severity: ERROR
+    message: Imported project data must never execute Python code.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: dill.loads(...)
+  - id: no-shell-subprocess
+    languages: [python]
+    severity: ERROR
+    message: Pass an argument array and leave shell disabled.
+    pattern: subprocess.$METHOD(..., shell=True, ...)
+  - id: no-archive-extraction
+    languages: [python]
+    severity: ERROR
+    message: Read an explicitly named, size-limited archive member instead of extracting paths.
+    pattern: $ARCHIVE.extractall(...)
+  - id: parameterized-sql-only
+    languages: [python]
+    severity: ERROR
+    message: Bind SQL values as parameters; do not interpolate them into SQL.
+    pattern-either:
+      - pattern: $DB.execute(f"...", ...)
+      - pattern: $DB.execute($QUERY.format(...), ...)
+      - pattern: $DB.execute($QUERY % $VALUES, ...)
+  - id: tls-verification-required
+    languages: [python]
+    severity: ERROR
+    message: Keep TLS certificate verification enabled.
+    pattern: requests.$METHOD(..., verify=False, ...)
+  - id: safe-yaml-only
+    languages: [python]
+    severity: ERROR
+    message: Use yaml.safe_load for configuration or imported data.
+    pattern: yaml.unsafe_load(...)
+  - id: node-no-shell
+    languages: [typescript]
+    severity: ERROR
+    message: Spawn programs with an argument array and leave the shell off.
+    pattern-either:
+      - pattern: exec(...)
+      - pattern: execSync(...)
+      - pattern: 'spawn($CMD, $ARGS, {..., shell: true, ...})'
+      - pattern: 'spawnSync($CMD, $ARGS, {..., shell: true, ...})'
+  - id: node-no-dynamic-code
+    languages: [typescript]
+    severity: ERROR
+    message: Never evaluate strings as code.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: node-no-request-paths
+    languages: [typescript]
+    severity: ERROR
+    message: A file path is built from request input. Pass it through confine(), which keeps it inside a fixed directory.
+    mode: taint
+    pattern-sanitizers:
+      - pattern: confine(...)
+    pattern-sources:
+      - pattern: $REQ.url
+      - pattern: $REQ.headers
+      - pattern: await body(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: readFileSync($PATH, ...)
+              - pattern: writeFileSync($PATH, ...)
+              - pattern: createReadStream($PATH, ...)
+              - pattern: createWriteStream($PATH, ...)
+              - pattern: rmSync($PATH, ...)
+              - pattern: mkdirSync($PATH, ...)
+              - pattern: existsSync($PATH)
+              - pattern: statSync($PATH)
+          - focus-metavariable: $PATH
