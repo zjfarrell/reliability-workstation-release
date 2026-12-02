@@ -2,6 +2,8 @@
 name = "reliability-workstation"
 version = "0.1.0"
 description = "Local reliability evidence and calculations for engineering parts and systems"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.14"
 dependencies = [
   "autograd==1.9.1",

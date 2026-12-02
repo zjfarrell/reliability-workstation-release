@@ -631,3 +631,7 @@ models and least-squares calibration are not supported. Never run an uncensored 
 only the failure subset. Test outputs are keyed to inputs/model/settings, saved in the
 analysis view and snapshots, exported as JSON/CSV, and included in PDF/HTML reports without
 rerunning simulations. Changing inputs or testing options makes old test results stale.
+
+## License
+
+[MIT](LICENSE).
