@@ -1,6 +1,6 @@
 # Reliability Workstation
 
-A web workstation for reliability engineering: life data, accelerated testing, system models, test planning and FMEA, organized around the Parts and Systems of a project. It runs on one computer or as a shared team server behind company sign-in. Calculations use [the `reliability` library](https://github.com/MatthewReid854/reliability) and independent engines for methods the library lacks.
+A web workstation for reliability engineering: life data, accelerated testing, system models, test planning and FMEA, organized around the Parts and Systems of a project. It runs on one computer or as a shared team server behind single sign-on. Calculations use [the `reliability` library](https://github.com/MatthewReid854/reliability) and independent engines for methods the library lacks.
 
 ## Capabilities
 
@@ -106,7 +106,7 @@ Open http://127.0.0.1:4173. Data is stored in `.integration-data/`, or in the di
 | [Mission profiles](docs/MISSION_PROFILES.md) | Cumulative-exposure equations and limits |
 | [Capability audit](docs/CAPABILITY_AUDIT.md) | Coverage of the `reliability` library |
 | [Web workstation](docs/WEB_INTEGRATION.md) | Running and testing the web app |
-| [Team server](docs/SERVER.md) | Hosting behind company sign-in |
+| [Team server](docs/SERVER.md) | Hosting behind single sign-on |
 | [Glossary](CONTEXT.md) | Domain terms |
 
 ## License

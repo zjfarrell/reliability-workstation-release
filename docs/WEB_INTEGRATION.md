@@ -1,6 +1,6 @@
 # Unified web workstation
 
-The React/TypeScript workstation combines the FMEA editor with the existing Python reliability engines. Local mode binds to `127.0.0.1` and records edits as **Local user**. Server mode, for a team behind company sign-in, records each signed-in person; see [SERVER.md](SERVER.md).
+The React/TypeScript workstation combines the FMEA editor with the existing Python reliability engines. Local mode binds to `127.0.0.1` and records edits as **Local user**. Server mode, for a team behind single sign-on, records each signed-in person; see [SERVER.md](SERVER.md).
 
 ## Run
 
@@ -75,4 +75,4 @@ The web tests cover calculations, cancellation, immutable saves, independent/con
 
 ## Deployment boundary
 
-Server mode takes the signed-in person from the company sign-in proxy; every signed-in person is an editor of every project. Project-level roles and multi-user load targets are not implemented. Backup, restore and deployment are in [SERVER.md](SERVER.md). The original Streamlit application remains available until the team deployment is accepted.
+Server mode takes the signed-in person from the sign-in proxy; every signed-in person is an editor of every project. Project-level roles and multi-user load targets are not implemented. Backup, restore and deployment are in [SERVER.md](SERVER.md). The original Streamlit application remains available until the team deployment is accepted.

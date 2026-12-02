@@ -17,7 +17,7 @@ from server_access import (
     verified_identity,
 )
 
-ISSUER = "https://identity.example.test/company"
+ISSUER = "https://identity.example.test/example"
 
 
 def identity(subject, *, email="engineer@example.test"):

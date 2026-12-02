@@ -1,6 +1,6 @@
 # Engineering validation register
 
-This register describes independent numerical evidence, its precision and its limits. It is not engineering approval of a method for a particular product. Company engineering review remains pending for every entry. Run the numerical cases with `uv run --locked pytest -m validation`; the full quality test command also runs them.
+This register describes independent numerical evidence, its precision and its limits. It is not engineering approval of a method for a particular product. Engineering review by the deploying organization remains pending for every entry. Run the numerical cases with `uv run --locked pytest -m validation`; the full quality test command also runs them.
 
 ## Independent cases
 
@@ -102,7 +102,7 @@ sample sizes or censoring designs. See the [system uncertainty contract](PARTS_A
 
 The independent cases above cover selected methods, not every exposed calculation. Next review areas include overdetermined and dual-stress ALT, non-exponential ALT families, unusual censoring and extreme tails, repairable-system growth, maintenance optimization, mission-profile integration, stress–strength and physics-of-failure methods. System dependence/common cause/standby behavior is outside the current independent active-redundancy model.
 
-Unit correction/conversion and saved software/evidence records are covered by `test_dataset_units.py` and `test_result_records.py`: affine stress conversion, shared/inactive analysis controls, atomic rejection, historical restore isolation, no-refit annotations, archive round trips and pinned mission/report records. Software provenance is captured at first serialization; old snapshots remain explicitly unspecified. Life Data and ALT fits use bounded background processes. Worker and Chromium acceptance tests cover cancellation, changed inputs, reconnects, completed-result recovery and application death. Broader browser engines, company-scale load measurements and other computational workspaces remain separate work. Before approving a company method, a named engineering reviewer should record the accepted case IDs, assumptions, intended input ranges, application revision and any unresolved deviations. CI evidence alone does not supply that approval.
+Unit correction/conversion and saved software/evidence records are covered by `test_dataset_units.py` and `test_result_records.py`: affine stress conversion, shared/inactive analysis controls, atomic rejection, historical restore isolation, no-refit annotations, archive round trips and pinned mission/report records. Software provenance is captured at first serialization; old snapshots remain explicitly unspecified. Life Data and ALT fits use bounded background processes. Worker and Chromium acceptance tests cover cancellation, changed inputs, reconnects, completed-result recovery and application death. Broader browser engines, load measurements at team scale and other computational workspaces remain separate work. Before approving a method for use, a named engineering reviewer should record the accepted case IDs, assumptions, intended input ranges, application revision and any unresolved deviations. CI evidence alone does not supply that approval.
 
 ## System design comparisons
 

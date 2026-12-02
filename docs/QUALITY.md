@@ -1,6 +1,6 @@
 # Quality and validation
 
-This process protects development of Reliability Workstation as a shared internal engineering service. Passing its checks is required evidence for a release; it does not certify every engineering method or make the current local application ready for company-wide hosting.
+This process governs development and releases of Reliability Workstation. Passing its checks is required evidence for a release; it does not certify every engineering method or make a deployment ready for shared hosting.
 
 ## Known limitations
 
@@ -72,7 +72,7 @@ The validation layers are:
 | --- | --- | --- |
 | Reliability demonstration | Independent all-pass formulas, exact finite-binomial enumeration and bounds, published sequential entries and exact likelihood-ratio boundaries/first-crossing decisions | Engineering sign-off, additional risk settings and achieved sequential error-rate studies. |
 | Mean exposure | Independent zero-failure bound, Poisson-sum inversion for nonzero failures and both stopping rules, one/two-sided bounds and published NIST factors | Engineering review of censoring/stopping assumptions and representative operating ranges. |
-| Units and percentiles | Independent conversion constants; generated round trips, ordering, uniqueness and rejected inputs in `tests/core` | Review supported physical quantities and numerical ranges against actual company usage. |
+| Units and percentiles | Independent conversion constants; generated round trips, ordering, uniqueness and rejected inputs in `tests/core` | Review supported physical quantities and numerical ranges against actual usage. |
 | System reliability | Generated independent enumeration of all component states; existing nested-system and density tests | Approved benchmark cases and review of independence/redundancy assumptions. |
 | Censored life data | `test_published_life_references.py`: NIST Weibull MLE and Lognormal AIC, independent Lognormal score equations, grouped counts, time-unit changes, parameter uncertainty and quantile bands | Broader censoring patterns, extreme tails and engineering reviewer sign-off. |
 | Distribution, ALT and physics methods | Closed-form two-cell censored exponential ALT coefficients and uncertainty with grouped observations and unit scaling, plus existing regression/upstream/application tests | Broader independent references for other families and physics methods; see the validation register. An upstream comparison alone is not an independent oracle. |
@@ -98,20 +98,20 @@ Use targeted upgrades, inspect the lock diff, regenerate the export, and run all
 
 Ruff's security rules and the ten local Semgrep rules overlap intentionally. Semgrep guards dynamic execution/deserialization, shell subprocesses, archive extraction, SQL interpolation, disabled TLS verification, unsafe YAML loading and UI code bypassing the authorized storage adapter; on the Node server it guards shell commands, dynamic code and file paths built from requests (only `confine()` may turn a URL into a path). Positive and negative scanner fixtures run before each security scan; these snippets are never executed. These narrow rules do not constitute a full security audit. pip-audit detects known Python-package advisories, not malicious packages or vulnerabilities without advisories. Vulture currently gates only its highest-confidence findings; lower-confidence dynamic-code cleanup needs review. deptry checks dependency declarations, not vulnerability or license policy.
 
-Trivy currently scans the repository and its lockfiles. There is no container or deployment manifest to validate yet; add image and infrastructure scans when those artifacts exist. Vulnerability scans require network access or company-managed mirrors, and their answers change as advisory databases change. Keep scheduled rescans. No broad security-findings baseline is installed. Any future exception needs a specific finding, reason, owner, compensating control and expiry.
+Trivy currently scans the repository and its lockfiles. There is no container or deployment manifest to validate yet; add image and infrastructure scans when those artifacts exist. Vulnerability scans require network access or internally managed mirrors, and their answers change as advisory databases change. Keep scheduled rescans. No broad security-findings baseline is installed. Any future exception needs a specific finding, reason, owner, compensating control and expiry.
 
 The runtime SBOM and environment manifest describe dependencies and validation provenance. New result snapshots also record software versions, source/lock hashes, units and submitted engineering evidence; historical snapshots without these records remain explicitly unspecified. Background fits capture software provenance at calculation startup and freeze the submitted evidence. These records are not a signed build attestation or engineering approval. Verify historical-result replay through upgrades.
 
 ## Shared-server release requirements
 
-Team hosting of the React workstation is described in [SERVER.md](SERVER.md). The company's sign-in runs at a reverse proxy (nginx with oauth2-proxy, or IT's gateway). The Node server accepts a person's identity only from that proxy, records each change under that person, and refuses every other request. Every signed-in person can edit every project, so restrict who can sign in at the identity provider.
+Team hosting of the React workstation is described in [SERVER.md](SERVER.md). Sign-in runs at a reverse proxy (nginx with oauth2-proxy, or an existing identity gateway). The Node server accepts a person's identity only from that proxy, records each change under that person, and refuses every other request. Every signed-in person can edit every project, so restrict who can sign in at the identity provider.
 
-Tests cover identity headers sent from other hosts, the proxy secret, Host and Origin checks, the production build's security headers, the private data directory, malformed requests, the calculation queue, and backup and restore. They use a stand-in for the proxy, so they do not replace checks on the company's own host and identity provider. Before opening access to engineers, complete:
+Tests cover identity headers sent from other hosts, the proxy secret, Host and Origin checks, the production build's security headers, the private data directory, malformed requests, the calculation queue, and backup and restore. They use a stand-in for the proxy, so they do not replace checks on the deployment's own host and identity provider. Before opening access to engineers, complete:
 
-1. Live sign-in, sign-out and session expiry through the company proxy. Confirm that a request sent straight to the Node port is refused.
+1. Live sign-in, sign-out and session expiry through the deployment's sign-in proxy. Confirm that a request sent straight to the Node port is refused.
 2. TLS, proxy timeouts and upload limits as listed in SERVER.md, with a service account that owns a `chmod 700` data directory.
 3. A backup schedule with off-host copies, a timed restore on the actual host, and an upgrade and rollback rehearsal.
 4. Capacity tests with concurrent engineers running fits, against agreed latency targets. Tune `RELIABILITY_MAX_PYTHON` from the results.
-5. Engineering review of the numerical validation register for the methods the company will rely on.
+5. Engineering review of the numerical validation register for the methods the deploying organization will rely on.
 
-No company server, identity-provider application, certificate, firewall rule or backup schedule has been set up from this repository. The Streamlit server guide stays in [SERVER_STREAMLIT.md](SERVER_STREAMLIT.md) until that app is retired.
+The repository does not set up a server, identity-provider application, certificate, firewall rule or backup schedule. The Streamlit server guide stays in [SERVER_STREAMLIT.md](SERVER_STREAMLIT.md) until that app is retired.

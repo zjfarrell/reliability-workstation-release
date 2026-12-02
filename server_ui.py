@@ -100,7 +100,7 @@ def require_session() -> None:
     if not st.user.is_logged_in:
         st.session_state.clear()
         st.title("Reliability Workstation")
-        st.write("Sign in with your company account to open your projects.")
+        st.write("Sign in with your organization account to open your projects.")
         if st.button("Sign in"):
             st.login()
         st.stop()
